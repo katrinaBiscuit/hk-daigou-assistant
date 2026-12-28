@@ -1,0 +1,4184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>港代助手</title>
+  <style>
+    :root{
+      --bg:#f5f5f7; --card:#fff; --text:#1d1d1f; --muted:#86868b; --line:#e8e8ed;
+      --blue:#0071e3; --green:#248a3d; --orange:#c76a00; --red:#d70015; --purple:#6e56cf;
+      --radius:18px; --shadow:0 8px 28px rgba(0,0,0,.06);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.45}
+    body{padding-bottom:88px}
+    button,input,select,textarea{font:inherit;color:inherit}
+    button{border:0;background:none;cursor:pointer}
+    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fbfbfd;padding:11px 12px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff}
+    textarea{resize:vertical;min-height:76px}
+    label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px;font-weight:600}
+    .app{max-width:680px;margin:0 auto;padding:0 14px}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(245,245,247,.86);backdrop-filter:saturate(180%) blur(18px);padding:14px 2px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .topbar h1{font-size:22px;line-height:1.1;margin:0;letter-spacing:-.02em}
+    .topbar .sub{font-size:12px;color:var(--muted);margin-top:3px}
+    .rate-pill{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 11px;font-size:12px;color:var(--muted)}
+    .rate-pill b{color:var(--text)}
+    .view{display:none;animation:fade .18s ease}
+    .view.active{display:block}
+    @keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:12px 0}
+    .card h2,.card h3{margin:0 0 12px;letter-spacing:-.01em}
+    .card h2{font-size:18px}.card h3{font-size:16px}
+    .muted{color:var(--muted);font-size:12px}
+    .row,.row3{display:grid;gap:10px}.row{grid-template-columns:1fr 1fr}.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .field{margin-bottom:11px}.field:last-child{margin-bottom:0}
+    .order-form .form-section{font-size:13px;font-weight:800;margin:14px 0 8px}.order-form .form-section:first-child{margin-top:0}
+    .form-grid{display:grid;gap:9px;margin-bottom:9px}.form-grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .order-form .field{margin-bottom:9px}.order-form input,.order-form select,.order-form textarea{padding:10px 11px}.order-form textarea{min-height:58px}
+    .card-editor{border:1px solid var(--line);background:#fbfbfd;border-radius:14px;padding:11px;margin-bottom:10px}.card-editor .actions{margin-top:2px;justify-content:flex-end}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:13px;padding:12px 14px;font-weight:700;background:#ececf0;color:var(--text);width:100%;min-height:44px}
+    .btn.primary{background:var(--blue);color:#fff}.btn.green{background:var(--green);color:#fff}.btn.orange{background:#fff3e4;color:var(--orange)}.btn.red{background:#ffe9eb;color:var(--red)}
+    .btn.small{width:auto;min-height:34px;padding:7px 10px;border-radius:10px;font-size:12px}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.btn-row.three{grid-template-columns:1fr 1fr 1fr}
+    .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+    .chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:13px;color:var(--muted);font-weight:600}
+    .chip.active{background:var(--text);border-color:var(--text);color:#fff}
+    .product-hero{display:flex;gap:13px;align-items:center}
+    .product-thumb{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#e9eefc,#f7f7fa);display:flex;align-items:center;justify-content:center;font-size:30px;flex:none;overflow:hidden}
+    .product-thumb img{width:100%;height:100%;object-fit:cover}
+    .product-title{font-size:18px;font-weight:800;letter-spacing:-.01em}.price-line{color:var(--muted);font-size:13px;margin-top:3px}
+    .eta-box{margin-top:12px;background:#f7f9fc;border:1px solid #e9eef7;border-radius:13px;padding:10px 12px;font-size:13px}
+    .eta-box b{color:var(--blue)}
+    .private-box{background:#f4f1ff;border-color:#e4dcff}.private-tag{background:#ece7ff;color:#5b46c7}
+    .cb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 7px}
+    .cb-grid div{background:rgba(255,255,255,.76);border-radius:11px;padding:9px 10px;min-width:0}.cb-grid span{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.cb-grid b{display:block;font-size:15px;overflow-wrap:anywhere}
+    .checks{display:grid;gap:9px;margin:12px 0}
+    .check{display:flex;align-items:flex-start;gap:9px;font-size:14px}.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--blue)}
+    .result-numbers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+    .metric{background:#f7f7fa;border-radius:14px;padding:11px}.metric span{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.metric b{font-size:17px}
+    .total{background:linear-gradient(135deg,#0071e3,#409cff);color:#fff;border-radius:16px;padding:15px;margin-bottom:12px}.total span{font-size:12px;opacity:.86}.total b{display:block;font-size:28px;letter-spacing:-.02em;margin-top:2px}
+    textarea.quote{min-height:230px;line-height:1.65;background:#fbfbfd}
+    .list-card{padding:14px;margin:10px 0}.list-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.list-title{font-weight:800;font-size:15px}.list-sub{color:var(--muted);font-size:12px;margin-top:3px;word-break:break-all}
+    .badge{flex:none;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:800;background:#eee;color:#555}.badge.pending{background:#fff3e4;color:var(--orange)}.badge.deposit,.badge.purchasing{background:#e8f1ff;color:var(--blue)}.badge.waiting{background:#f1eaff;color:var(--purple)}.badge.arrived{background:#e6f7eb;color:var(--green)}.badge.shipped,.badge.done{background:#e8f7f0;color:var(--green)}.badge.aftersale{background:#ffe9eb;color:var(--red)}.badge.cancelled{background:#eee;color:#777}
+    .kv{display:grid;grid-template-columns:76px 1fr;gap:5px 9px;font-size:13px;margin-top:10px}.kv dt{color:var(--muted)}.kv dd{margin:0;word-break:break-word}
+    .product-kv{grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:9px}.product-kv dt{color:var(--text);line-height:1.45;overflow-wrap:anywhere}.product-kv dd{text-align:right;white-space:nowrap}.product-kv dd span{display:block;margin-top:2px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .empty{text-align:center;color:var(--muted);padding:34px 18px}.empty .icon{font-size:38px;display:block;margin-bottom:8px}
+    .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff;border-radius:16px;padding:14px;box-shadow:var(--shadow)}.stat span{color:var(--muted);font-size:12px}.stat b{display:block;font-size:21px;margin-top:5px}.stat.accent b{color:var(--blue)}.stat.green b{color:var(--green)}.stat.red b{color:var(--red)}
+    .bar{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+    .modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+    .modal-mask[hidden]{display:none}
+    .modal{background:#fff;width:100%;max-width:680px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));animation:up .2s ease}
+    @keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-head h3{margin:0;font-size:18px}.x{font-size:26px;line-height:1;color:var(--muted);padding:0 6px}
+    .modal-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .variant-row{border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:9px;background:#fbfbfd}.variant-grid{display:grid;grid-template-columns:1fr 110px;gap:8px}.variant-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    .del-row{text-align:right;margin-top:7px}
+    .thumb-preview{width:72px;height:72px;border-radius:14px;object-fit:cover;border:1px solid var(--line);background:#f5f5f7}
+    .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:680px;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+    .nav button{padding:9px 2px 8px;color:var(--muted);font-size:11px;font-weight:700}.nav .ni{display:block;font-size:20px;line-height:1.15;margin-bottom:2px}.nav button.active{color:var(--blue)}
+    .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(10px);background:rgba(29,29,31,.92);color:#fff;padding:10px 14px;border-radius:999px;font-size:13px;z-index:80;opacity:0;pointer-events:none;transition:.2s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .inline-link{color:var(--blue);font-weight:700;text-decoration:none}.hint-box{background:#fff8e8;border:1px solid #ffe4ad;color:#7a4d00;border-radius:13px;padding:10px 12px;font-size:12px;margin:10px 0}
+    .search-row{display:grid;grid-template-columns:1fr auto;gap:8px}.small-input{padding:9px 10px;font-size:13px}
+    @media(min-width:560px){.stat-grid{grid-template-columns:repeat(4,1fr)}.row{grid-template-columns:1fr 1fr 1fr}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">快速报价</h1>
+        <div class="sub" id="pageSub">选型号、看港币价、一键生成报价话术</div>
+      </div>
+      <div class="rate-pill">汇率 <b id="topRate">--</b></div>
+    </header>
+
+    <!-- ===== 报价 ===== -->
+    <section class="view active" id="view-quote">
+      <div id="quoteContent"></div>
+    </section>
+
+    <!-- ===== 订单 ===== -->
+    <section class="view" id="view-orders">
+      <div class="card">
+        <div class="search-row">
+          <input id="orderSearch" placeholder="搜索型号 / 微信 / 闲鱼号 / 快递单号">
+          <button class="btn primary small" data-action="order-new">新增</button>
+        </div>
+        <div class="chips" id="statusChips" style="margin-top:10px"></div>
+      </div>
+      <div class="card" style="padding:13px 14px">
+        <b style="font-size:13px">订单页怎么用</b>
+        <div class="muted" style="margin-top:5px;line-height:1.55">报价后点“转成订单”，或点右上角“新增”；在订单卡片点状态按钮推进采购、到货、发货；点“编辑/详情”填写收款、快递、地址和到货时间。</div>
+        <div class="actions" style="margin-top:9px">
+          <button class="btn small primary" data-action="seed-demo-orders">生成/重置示例订单</button>
+          <button class="btn small" data-action="clear-demo-orders">清除示例</button>
+        </div>
+      </div>
+      <div id="orderList"></div>
+    </section>
+
+    <!-- ===== 统计 ===== -->
+    <section class="view" id="view-stats">
+      <div class="card">
+        <div class="row">
+          <div class="field" style="margin:0">
+            <label>统计月份</label>
+            <input type="month" id="statsMonth">
+          </div>
+          <div class="field" style="margin:0;display:flex;align-items:flex-end">
+            <label class="check" style="margin:0"><input type="checkbox" id="statsAll"> 全部时间</label>
+          </div>
+        </div>
+      </div>
+      <div id="statsContent"></div>
+    </section>
+
+    <!-- ===== 商品 ===== -->
+    <section class="view" id="view-products">
+      <div class="card">
+        <div class="search-row">
+          <input id="productSearch" placeholder="搜索商品名称或配置">
+          <button class="btn primary small" data-action="product-new">添加商品</button>
+        </div>
+        <div class="chips" id="categoryChips" style="margin-top:10px"></div>
+        <div class="hint-box">价格和到货时间可手动维护，也可以一键合并内置的 Apple HK 型号价格。Apple Watch 表带组合较多，表壳价仅为起步价，需按实际表带配置调整。</div>
+        <button class="btn green" data-action="import-apple-catalog">用已校验的 Apple HK 官方价覆盖更新</button>
+      </div>
+      <div id="productList"></div>
+    </section>
+
+    <!-- ===== 设置 ===== -->
+    <section class="view" id="view-settings">
+      <div class="card">
+        <h3>汇率与报价默认项</h3>
+        <div class="row">
+          <div class="field"><label>HKD → CNY 参考汇率（3位小数）</label><input id="setRate" type="number" step="0.001"></div>
+          <div class="field"><label>更新时间</label><input id="setRateAt" readonly></div>
+        </div>
+        <button class="btn" data-action="update-rate">尝试联网更新汇率</button>
+        <div class="field" style="margin-top:12px"><label>顺丰/发货说明</label><input id="setShippingText"></div>
+        <div class="field"><label>拆盒说明</label><input id="setUnboxText"></div>
+        <div class="field"><label>激活说明</label><input id="setActivateText"></div>
+        <button class="btn primary" data-action="save-settings">保存设置</button>
+      </div>
+
+      <div class="card">
+        <h3>信用卡返现</h3>
+        <div id="cardList"></div>
+        <button class="btn" data-action="add-card-row">添加信用卡</button>
+        <div class="hint-box">卡规则按港币消费额计算；月限按自然月自动重置，不需要手动计时器。返现仅计入自己的报价预估和利润统计，不会出现在客户报价文案中。</div>
+      </div>
+
+      <div class="card">
+        <h3>数据备份</h3>
+        <p class="muted">数据只保存在当前手机浏览器中。清理浏览器、换手机前请导出备份文件。</p>
+        <div class="btn-row">
+          <button class="btn primary" data-action="export-data">导出 JSON 备份</button>
+          <button class="btn" data-action="import-data-click">导入备份</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+        <div class="btn-row">
+          <button class="btn" data-action="export-csv">导出订单 CSV</button>
+          <button class="btn red" data-action="reset-data">清空全部数据</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Apple 香港快捷入口</h3>
+        
+        <div class="actions">
+          <a class="btn small" href="https://www.apple.com/hk/shop/buy-iphone/iphone-18-pro" target="_blank" rel="noreferrer">iPhone 18 Pro</a>
+          <a class="btn small" href="https://www.apple.com/hk/shop/buy-watch/apple-watch" target="_blank" rel="noreferrer">Watch</a>
+          <a class="btn small" href="https://www.apple.com/hk/shop/buy-watch/apple-watch-se" target="_blank" rel="noreferrer">Watch SE</a>
+          <a class="btn small" href="https://www.apple.com/hk/shop/buy-watch/apple-watch-ultra" target="_blank" rel="noreferrer">Ultra</a>
+          <a class="btn small" href="https://www.apple.com/hk/shop/buy-tv/apple-tv-4k" target="_blank" rel="noreferrer">Apple TV</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="nav">
+    <button class="active" data-view="quote"><span class="ni">💰</span>报价</button>
+    <button data-view="orders"><span class="ni">📦</span>订单</button>
+    <button data-view="stats"><span class="ni">📊</span>统计</button>
+    <button data-view="products"><span class="ni">📱</span>商品</button>
+    <button data-view="settings"><span class="ni">⚙️</span>设置</button>
+  </nav>
+
+  <div class="modal-mask" id="modalMask" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">编辑</h3>
+        <button class="x" data-action="close-modal" type="button">×</button>
+      </div>
+      <form id="modalForm">
+        <div id="modalBody"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-action="close-modal">取消</button>
+          <button type="submit" class="btn primary" id="modalSubmit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const STORE_KEY = 'hk-daigou-assistant-v1';
+const CATALOG_VERSION = '2026-12-16-fixed-iphone-watch-tv-v1';
+/* APPLE_CATALOG_START */
+const APPLE_CATALOG = [
+  {
+    "id": "fixed-iphone-18-pro",
+    "category": "iPhone",
+    "name": "iPhone 18 Pro / Pro Max",
+    "legacyNames": [
+      "iPhone 18 Pro and iPhone 18 Pro Max"
+    ],
+    "currency": "HKD",
+    "appleUrl": "https://www.apple.com/hk/shop/buy-iphone/iphone-18-pro",
+    "imageData": "",
+    "updatedAt": "2026-12-16",
+    "source": "fixed-hk",
+    "variants": [
+      {
+        "id": "fixed-iphone-18-pro-max-256GB-burgundy",
+        "sku": "MJXQ4ZA-A",
+        "partNumber": "MJXQ4ZA/A",
+        "label": "iPhone 18 Pro Max 256GB 酒红色",
+        "hkd": 11499,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "256GB",
+          "color": "酒红色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-max-256GB-glacier",
+        "sku": "MJXR4ZA-A",
+        "partNumber": "MJXR4ZA/A",
+        "label": "iPhone 18 Pro Max 256GB 冰川色",
+        "hkd": 11499,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "256GB",
+          "color": "冰川色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-max-256GB-silver",
+        "sku": "MJXP4ZA-A",
+        "partNumber": "MJXP4ZA/A",
+        "label": "iPhone 18 Pro Max 256GB 银色",
+        "hkd": 11499,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "256GB",
+          "color": "银色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-max-256GB-black",
+        "sku": "MJXN4ZA-A",
+        "partNumber": "MJXN4ZA/A",
+        "label": "iPhone 18 Pro Max 256GB 黑色",
+        "hkd": 11499,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "256GB",
+          "color": "黑色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-max-512GB-burgundy",
+        "sku": "MJXV4ZA-A",
+        "partNumber": "MJXV4ZA/A",
+        "label": "iPhone 18 Pro Max 512GB 酒红色",
+        "hkd": 13299,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "512GB",
+          "color": "酒红色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-max-512GB-glacier",
+        "sku": "MJXW4ZA-A",
+        "partNumber": "MJXW4ZA/A",
+        "label": "iPhone 18 Pro Max 512GB 冰川色",
+        "hkd": 13299,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "512GB",
+          "color": "冰川色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-max-512GB-silver",
+        "sku": "MJXU4ZA-A",
+        "partNumber": "MJXU4ZA/A",
+        "label": "iPhone 18 Pro Max 512GB 银色",
+        "hkd": 13299,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "512GB",
+          "color": "银色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-max-512GB-black",
+        "sku": "MJXT4ZA-A",
+        "partNumber": "MJXT4ZA/A",
+        "label": "iPhone 18 Pro Max 512GB 黑色",
+        "hkd": 13299,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "512GB",
+          "color": "黑色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-max-1TB-burgundy",
+        "sku": "MJY04ZA-A",
+        "partNumber": "MJY04ZA/A",
+        "label": "iPhone 18 Pro Max 1TB 酒红色",
+        "hkd": 16799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "1TB",
+          "color": "酒红色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-max-1TB-glacier",
+        "sku": "MJY14ZA-A",
+        "partNumber": "MJY14ZA/A",
+        "label": "iPhone 18 Pro Max 1TB 冰川色",
+        "hkd": 16799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "1TB",
+          "color": "冰川色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-max-1TB-silver",
+        "sku": "MJXY4ZA-A",
+        "partNumber": "MJXY4ZA/A",
+        "label": "iPhone 18 Pro Max 1TB 银色",
+        "hkd": 16799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "1TB",
+          "color": "银色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-max-1TB-black",
+        "sku": "MJXX4ZA-A",
+        "partNumber": "MJXX4ZA/A",
+        "label": "iPhone 18 Pro Max 1TB 黑色",
+        "hkd": 16799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "1TB",
+          "color": "黑色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-max-2TB-burgundy",
+        "sku": "MJY44ZA-A",
+        "partNumber": "MJY44ZA/A",
+        "label": "iPhone 18 Pro Max 2TB 酒红色",
+        "hkd": 21999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "2TB",
+          "color": "酒红色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-max-2TB-glacier",
+        "sku": "MJY54ZA-A",
+        "partNumber": "MJY54ZA/A",
+        "label": "iPhone 18 Pro Max 2TB 冰川色",
+        "hkd": 21999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "2TB",
+          "color": "冰川色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-max-2TB-silver",
+        "sku": "MJY34ZA-A",
+        "partNumber": "MJY34ZA/A",
+        "label": "iPhone 18 Pro Max 2TB 银色",
+        "hkd": 21999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "2TB",
+          "color": "银色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-max-2TB-black",
+        "sku": "MJY24ZA-A",
+        "partNumber": "MJY24ZA/A",
+        "label": "iPhone 18 Pro Max 2TB 黑色",
+        "hkd": 21999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro Max",
+          "capacity": "2TB",
+          "color": "黑色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-256GB-burgundy",
+        "sku": "MJXQ4ZA-A",
+        "partNumber": "MJXQ4ZA/A",
+        "label": "iPhone 18 Pro 256GB 酒红色",
+        "hkd": 10499,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "256GB",
+          "color": "酒红色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-256GB-glacier",
+        "sku": "MJXR4ZA-A",
+        "partNumber": "MJXR4ZA/A",
+        "label": "iPhone 18 Pro 256GB 冰川色",
+        "hkd": 10499,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "256GB",
+          "color": "冰川色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-256GB-silver",
+        "sku": "MJXP4ZA-A",
+        "partNumber": "MJXP4ZA/A",
+        "label": "iPhone 18 Pro 256GB 银色",
+        "hkd": 10499,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "256GB",
+          "color": "银色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-256GB-black",
+        "sku": "MJXN4ZA-A",
+        "partNumber": "MJXN4ZA/A",
+        "label": "iPhone 18 Pro 256GB 黑色",
+        "hkd": 10499,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "256GB",
+          "color": "黑色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-512GB-burgundy",
+        "sku": "MJXV4ZA-A",
+        "partNumber": "MJXV4ZA/A",
+        "label": "iPhone 18 Pro 512GB 酒红色",
+        "hkd": 12299,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "512GB",
+          "color": "酒红色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-512GB-glacier",
+        "sku": "MJXW4ZA-A",
+        "partNumber": "MJXW4ZA/A",
+        "label": "iPhone 18 Pro 512GB 冰川色",
+        "hkd": 12299,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "512GB",
+          "color": "冰川色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-512GB-silver",
+        "sku": "MJXU4ZA-A",
+        "partNumber": "MJXU4ZA/A",
+        "label": "iPhone 18 Pro 512GB 银色",
+        "hkd": 12299,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "512GB",
+          "color": "银色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-512GB-black",
+        "sku": "MJXT4ZA-A",
+        "partNumber": "MJXT4ZA/A",
+        "label": "iPhone 18 Pro 512GB 黑色",
+        "hkd": 12299,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "512GB",
+          "color": "黑色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-1TB-burgundy",
+        "sku": "MJY04ZA-A",
+        "partNumber": "MJY04ZA/A",
+        "label": "iPhone 18 Pro 1TB 酒红色",
+        "hkd": 15799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "1TB",
+          "color": "酒红色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-1TB-glacier",
+        "sku": "MJY14ZA-A",
+        "partNumber": "MJY14ZA/A",
+        "label": "iPhone 18 Pro 1TB 冰川色",
+        "hkd": 15799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "1TB",
+          "color": "冰川色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-1TB-silver",
+        "sku": "MJXY4ZA-A",
+        "partNumber": "MJXY4ZA/A",
+        "label": "iPhone 18 Pro 1TB 银色",
+        "hkd": 15799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "1TB",
+          "color": "银色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-1TB-black",
+        "sku": "MJXX4ZA-A",
+        "partNumber": "MJXX4ZA/A",
+        "label": "iPhone 18 Pro 1TB 黑色",
+        "hkd": 15799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "1TB",
+          "color": "黑色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-2TB-burgundy",
+        "sku": "MJY44ZA-A",
+        "partNumber": "MJY44ZA/A",
+        "label": "iPhone 18 Pro 2TB 酒红色",
+        "hkd": 20999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "2TB",
+          "color": "酒红色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-2TB-glacier",
+        "sku": "MJY54ZA-A",
+        "partNumber": "MJY54ZA/A",
+        "label": "iPhone 18 Pro 2TB 冰川色",
+        "hkd": 20999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "2TB",
+          "color": "冰川色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-2TB-silver",
+        "sku": "MJY34ZA-A",
+        "partNumber": "MJY34ZA/A",
+        "label": "iPhone 18 Pro 2TB 银色",
+        "hkd": 20999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "2TB",
+          "color": "银色"
+        }
+      },
+      {
+        "id": "fixed-iphone-18-pro-2TB-black",
+        "sku": "MJY24ZA-A",
+        "partNumber": "MJY24ZA/A",
+        "label": "iPhone 18 Pro 2TB 黑色",
+        "hkd": 20999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "iPhone 18 Pro",
+          "capacity": "2TB",
+          "color": "黑色"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixed-watch-series-12",
+    "category": "Watch",
+    "name": "Apple Watch Series 12",
+    "legacyNames": [],
+    "currency": "HKD",
+    "appleUrl": "https://www.apple.com/hk/shop/buy-watch/apple-watch",
+    "imageData": "",
+    "updatedAt": "2026-12-16",
+    "source": "fixed-hk",
+    "variants": [
+      {
+        "id": "fixed-s12-aluminum-42mm-gps-sport-band",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS · 运动表带",
+        "hkd": 3199,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS",
+          "band": "运动表带（Sport Band）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-42mm-gps-sport-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS · 运动回环表带",
+        "hkd": 3199,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS",
+          "band": "运动回环表带（Sport Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-42mm-gps-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS · 单圈表带",
+        "hkd": 3199,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS",
+          "band": "单圈表带（Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-42mm-gps-braided-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS · 编织单圈表带",
+        "hkd": 3599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS",
+          "band": "编织单圈表带（Braided Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-42mm-gps-magnetic-link",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS · 磁力表带",
+        "hkd": 3599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS",
+          "band": "磁力表带（Magnetic Link）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-42mm-gps-milanese-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS · 米兰尼斯表带",
+        "hkd": 3599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS",
+          "band": "米兰尼斯表带（Milanese Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-42mm-gps-modern-buckle",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS · 现代扣表带",
+        "hkd": 4399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS",
+          "band": "现代扣表带（Modern Buckle）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-42mm-gps-link-bracelet",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS · 链式表带",
+        "hkd": 5599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS",
+          "band": "链式表带（Link Bracelet）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-42mm-cell-sport-band",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS + 流动网络 · 运动表带",
+        "hkd": 3999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动表带（Sport Band）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-42mm-cell-sport-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS + 流动网络 · 运动回环表带",
+        "hkd": 3999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动回环表带（Sport Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-42mm-cell-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS + 流动网络 · 单圈表带",
+        "hkd": 3999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "单圈表带（Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-42mm-cell-braided-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS + 流动网络 · 编织单圈表带",
+        "hkd": 4399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "编织单圈表带（Braided Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-42mm-cell-magnetic-link",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS + 流动网络 · 磁力表带",
+        "hkd": 4399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "磁力表带（Magnetic Link）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-42mm-cell-milanese-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS + 流动网络 · 米兰尼斯表带",
+        "hkd": 4399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "米兰尼斯表带（Milanese Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-42mm-cell-modern-buckle",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS + 流动网络 · 现代扣表带",
+        "hkd": 5199,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "现代扣表带（Modern Buckle）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-42mm-cell-link-bracelet",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 42mm GPS + 流动网络 · 链式表带",
+        "hkd": 6399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "链式表带（Link Bracelet）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-46mm-gps-sport-band",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 46mm GPS · 运动表带",
+        "hkd": 3599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS",
+          "band": "运动表带（Sport Band）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-46mm-gps-sport-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 46mm GPS · 运动回环表带",
+        "hkd": 3599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS",
+          "band": "运动回环表带（Sport Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-46mm-gps-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 46mm GPS · 单圈表带",
+        "hkd": 3599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS",
+          "band": "单圈表带（Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-46mm-gps-braided-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 46mm GPS · 编织单圈表带",
+        "hkd": 3999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS",
+          "band": "编织单圈表带（Braided Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-46mm-gps-magnetic-link",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 46mm GPS · 磁力表带",
+        "hkd": 3999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS",
+          "band": "磁力表带（Magnetic Link）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-46mm-gps-milanese-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 46mm GPS · 米兰尼斯表带",
+        "hkd": 3999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS",
+          "band": "米兰尼斯表带（Milanese Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-46mm-gps-link-bracelet",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 46mm GPS · 链式表带",
+        "hkd": 5999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS",
+          "band": "链式表带（Link Bracelet）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-46mm-cell-sport-band",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 46mm GPS + 流动网络 · 运动表带",
+        "hkd": 4399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动表带（Sport Band）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-46mm-cell-sport-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 46mm GPS + 流动网络 · 运动回环表带",
+        "hkd": 4399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动回环表带（Sport Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-46mm-cell-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 46mm GPS + 流动网络 · 单圈表带",
+        "hkd": 4399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "单圈表带（Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-46mm-cell-braided-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 46mm GPS + 流动网络 · 编织单圈表带",
+        "hkd": 4799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "编织单圈表带（Braided Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-46mm-cell-magnetic-link",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 46mm GPS + 流动网络 · 磁力表带",
+        "hkd": 4799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "磁力表带（Magnetic Link）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-46mm-cell-milanese-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 46mm GPS + 流动网络 · 米兰尼斯表带",
+        "hkd": 4799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "米兰尼斯表带（Milanese Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-aluminum-46mm-cell-link-bracelet",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 46mm GPS + 流动网络 · 链式表带",
+        "hkd": 6799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "链式表带（Link Bracelet）"
+        }
+      },
+      {
+        "id": "fixed-s12-titanium-42mm-cell-sport-band",
+        "sku": "",
+        "partNumber": "",
+        "label": "钛金属 42mm GPS + 流动网络 · 运动表带",
+        "hkd": 5799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动表带（Sport Band）"
+        }
+      },
+      {
+        "id": "fixed-s12-titanium-42mm-cell-sport-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "钛金属 42mm GPS + 流动网络 · 运动回环表带",
+        "hkd": 5799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动回环表带（Sport Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-titanium-42mm-cell-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "钛金属 42mm GPS + 流动网络 · 单圈表带",
+        "hkd": 5799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "单圈表带（Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-titanium-42mm-cell-braided-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "钛金属 42mm GPS + 流动网络 · 编织单圈表带",
+        "hkd": 6199,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "编织单圈表带（Braided Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-titanium-42mm-cell-magnetic-link",
+        "sku": "",
+        "partNumber": "",
+        "label": "钛金属 42mm GPS + 流动网络 · 磁力表带",
+        "hkd": 6199,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "磁力表带（Magnetic Link）"
+        }
+      },
+      {
+        "id": "fixed-s12-titanium-42mm-cell-milanese-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "钛金属 42mm GPS + 流动网络 · 米兰尼斯表带",
+        "hkd": 6199,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "米兰尼斯表带（Milanese Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-titanium-42mm-cell-modern-buckle",
+        "sku": "",
+        "partNumber": "",
+        "label": "钛金属 42mm GPS + 流动网络 · 现代扣表带",
+        "hkd": 6999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "现代扣表带（Modern Buckle）"
+        }
+      },
+      {
+        "id": "fixed-s12-titanium-42mm-cell-link-bracelet",
+        "sku": "",
+        "partNumber": "",
+        "label": "钛金属 42mm GPS + 流动网络 · 链式表带",
+        "hkd": 8199,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "链式表带（Link Bracelet）"
+        }
+      },
+      {
+        "id": "fixed-s12-titanium-46mm-cell-sport-band",
+        "sku": "",
+        "partNumber": "",
+        "label": "钛金属 46mm GPS + 流动网络 · 运动表带",
+        "hkd": 6199,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动表带（Sport Band）"
+        }
+      },
+      {
+        "id": "fixed-s12-titanium-46mm-cell-sport-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "钛金属 46mm GPS + 流动网络 · 运动回环表带",
+        "hkd": 6199,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动回环表带（Sport Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-titanium-46mm-cell-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "钛金属 46mm GPS + 流动网络 · 单圈表带",
+        "hkd": 6199,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "单圈表带（Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-titanium-46mm-cell-braided-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "钛金属 46mm GPS + 流动网络 · 编织单圈表带",
+        "hkd": 6599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "编织单圈表带（Braided Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-titanium-46mm-cell-magnetic-link",
+        "sku": "",
+        "partNumber": "",
+        "label": "钛金属 46mm GPS + 流动网络 · 磁力表带",
+        "hkd": 6599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "磁力表带（Magnetic Link）"
+        }
+      },
+      {
+        "id": "fixed-s12-titanium-46mm-cell-milanese-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "钛金属 46mm GPS + 流动网络 · 米兰尼斯表带",
+        "hkd": 6599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "米兰尼斯表带（Milanese Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-titanium-46mm-cell-link-bracelet",
+        "sku": "",
+        "partNumber": "",
+        "label": "钛金属 46mm GPS + 流动网络 · 链式表带",
+        "hkd": 8599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "链式表带（Link Bracelet）"
+        }
+      },
+      {
+        "id": "fixed-s12-ceramic-42mm-cell-sport-band",
+        "sku": "",
+        "partNumber": "",
+        "label": "陶瓷 42mm GPS + 流动网络 · 运动表带",
+        "hkd": 7599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "陶瓷",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动表带（Sport Band）"
+        }
+      },
+      {
+        "id": "fixed-s12-ceramic-42mm-cell-sport-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "陶瓷 42mm GPS + 流动网络 · 运动回环表带",
+        "hkd": 7599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "陶瓷",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动回环表带（Sport Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-ceramic-42mm-cell-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "陶瓷 42mm GPS + 流动网络 · 单圈表带",
+        "hkd": 7599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "陶瓷",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "单圈表带（Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-ceramic-42mm-cell-braided-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "陶瓷 42mm GPS + 流动网络 · 编织单圈表带",
+        "hkd": 7999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "陶瓷",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "编织单圈表带（Braided Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-ceramic-42mm-cell-magnetic-link",
+        "sku": "",
+        "partNumber": "",
+        "label": "陶瓷 42mm GPS + 流动网络 · 磁力表带",
+        "hkd": 7999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "陶瓷",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "磁力表带（Magnetic Link）"
+        }
+      },
+      {
+        "id": "fixed-s12-ceramic-42mm-cell-milanese-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "陶瓷 42mm GPS + 流动网络 · 米兰尼斯表带",
+        "hkd": 7999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "陶瓷",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "米兰尼斯表带（Milanese Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-ceramic-42mm-cell-modern-buckle",
+        "sku": "",
+        "partNumber": "",
+        "label": "陶瓷 42mm GPS + 流动网络 · 现代扣表带",
+        "hkd": 8799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "陶瓷",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "现代扣表带（Modern Buckle）"
+        }
+      },
+      {
+        "id": "fixed-s12-ceramic-42mm-cell-link-bracelet",
+        "sku": "",
+        "partNumber": "",
+        "label": "陶瓷 42mm GPS + 流动网络 · 链式表带",
+        "hkd": 9999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "陶瓷",
+          "caseSize": "42mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "链式表带（Link Bracelet）"
+        }
+      },
+      {
+        "id": "fixed-s12-ceramic-46mm-cell-sport-band",
+        "sku": "",
+        "partNumber": "",
+        "label": "陶瓷 46mm GPS + 流动网络 · 运动表带",
+        "hkd": 7999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "陶瓷",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动表带（Sport Band）"
+        }
+      },
+      {
+        "id": "fixed-s12-ceramic-46mm-cell-sport-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "陶瓷 46mm GPS + 流动网络 · 运动回环表带",
+        "hkd": 7999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "陶瓷",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动回环表带（Sport Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-ceramic-46mm-cell-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "陶瓷 46mm GPS + 流动网络 · 单圈表带",
+        "hkd": 7999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "陶瓷",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "单圈表带（Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-ceramic-46mm-cell-braided-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "陶瓷 46mm GPS + 流动网络 · 编织单圈表带",
+        "hkd": 8399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "陶瓷",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "编织单圈表带（Braided Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-ceramic-46mm-cell-magnetic-link",
+        "sku": "",
+        "partNumber": "",
+        "label": "陶瓷 46mm GPS + 流动网络 · 磁力表带",
+        "hkd": 8399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "陶瓷",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "磁力表带（Magnetic Link）"
+        }
+      },
+      {
+        "id": "fixed-s12-ceramic-46mm-cell-milanese-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "陶瓷 46mm GPS + 流动网络 · 米兰尼斯表带",
+        "hkd": 8399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "陶瓷",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "米兰尼斯表带（Milanese Loop）"
+        }
+      },
+      {
+        "id": "fixed-s12-ceramic-46mm-cell-link-bracelet",
+        "sku": "",
+        "partNumber": "",
+        "label": "陶瓷 46mm GPS + 流动网络 · 链式表带",
+        "hkd": 10399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "陶瓷",
+          "caseSize": "46mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "链式表带（Link Bracelet）"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixed-watch-se-3",
+    "category": "Watch",
+    "name": "Apple Watch SE 3",
+    "legacyNames": [],
+    "currency": "HKD",
+    "appleUrl": "https://www.apple.com/hk/shop/buy-watch/apple-watch-se",
+    "imageData": "",
+    "updatedAt": "2026-12-16",
+    "source": "fixed-hk",
+    "variants": [
+      {
+        "id": "fixed-se3-aluminum-40mm-gps-sport-band",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS · 运动表带",
+        "hkd": 1999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS",
+          "band": "运动表带（Sport Band）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-40mm-gps-sport-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS · 运动回环表带",
+        "hkd": 1999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS",
+          "band": "运动回环表带（Sport Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-40mm-gps-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS · 单圈表带",
+        "hkd": 1999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS",
+          "band": "单圈表带（Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-40mm-gps-braided-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS · 编织单圈表带",
+        "hkd": 2399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS",
+          "band": "编织单圈表带（Braided Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-40mm-gps-magnetic-link",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS · 磁力表带",
+        "hkd": 2399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS",
+          "band": "磁力表带（Magnetic Link）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-40mm-gps-milanese-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS · 米兰尼斯表带",
+        "hkd": 2399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS",
+          "band": "米兰尼斯表带（Milanese Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-40mm-gps-modern-buckle",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS · 现代扣表带",
+        "hkd": 3199,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS",
+          "band": "现代扣表带（Modern Buckle）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-40mm-gps-link-bracelet",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS · 链式表带",
+        "hkd": 4399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS",
+          "band": "链式表带（Link Bracelet）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-40mm-cell-sport-band",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS + 流动网络 · 运动表带",
+        "hkd": 2399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动表带（Sport Band）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-40mm-cell-sport-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS + 流动网络 · 运动回环表带",
+        "hkd": 2399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动回环表带（Sport Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-40mm-cell-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS + 流动网络 · 单圈表带",
+        "hkd": 2399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "单圈表带（Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-40mm-cell-braided-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS + 流动网络 · 编织单圈表带",
+        "hkd": 2799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "编织单圈表带（Braided Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-40mm-cell-magnetic-link",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS + 流动网络 · 磁力表带",
+        "hkd": 2799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "磁力表带（Magnetic Link）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-40mm-cell-milanese-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS + 流动网络 · 米兰尼斯表带",
+        "hkd": 2799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "米兰尼斯表带（Milanese Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-40mm-cell-modern-buckle",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS + 流动网络 · 现代扣表带",
+        "hkd": 3599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "现代扣表带（Modern Buckle）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-40mm-cell-link-bracelet",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 40mm GPS + 流动网络 · 链式表带",
+        "hkd": 4799,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "40mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "链式表带（Link Bracelet）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-44mm-gps-sport-band",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 44mm GPS · 运动表带",
+        "hkd": 2199,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "44mm",
+          "connectivity": "GPS",
+          "band": "运动表带（Sport Band）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-44mm-gps-sport-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 44mm GPS · 运动回环表带",
+        "hkd": 2199,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "44mm",
+          "connectivity": "GPS",
+          "band": "运动回环表带（Sport Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-44mm-gps-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 44mm GPS · 单圈表带",
+        "hkd": 2199,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "44mm",
+          "connectivity": "GPS",
+          "band": "单圈表带（Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-44mm-gps-braided-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 44mm GPS · 编织单圈表带",
+        "hkd": 2599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "44mm",
+          "connectivity": "GPS",
+          "band": "编织单圈表带（Braided Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-44mm-gps-magnetic-link",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 44mm GPS · 磁力表带",
+        "hkd": 2599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "44mm",
+          "connectivity": "GPS",
+          "band": "磁力表带（Magnetic Link）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-44mm-gps-milanese-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 44mm GPS · 米兰尼斯表带",
+        "hkd": 2599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "44mm",
+          "connectivity": "GPS",
+          "band": "米兰尼斯表带（Milanese Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-44mm-gps-link-bracelet",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 44mm GPS · 链式表带",
+        "hkd": 4599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "44mm",
+          "connectivity": "GPS",
+          "band": "链式表带（Link Bracelet）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-44mm-cell-sport-band",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 44mm GPS + 流动网络 · 运动表带",
+        "hkd": 2599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "44mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动表带（Sport Band）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-44mm-cell-sport-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 44mm GPS + 流动网络 · 运动回环表带",
+        "hkd": 2599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "44mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "运动回环表带（Sport Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-44mm-cell-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 44mm GPS + 流动网络 · 单圈表带",
+        "hkd": 2599,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "44mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "单圈表带（Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-44mm-cell-braided-solo-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 44mm GPS + 流动网络 · 编织单圈表带",
+        "hkd": 2999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "44mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "编织单圈表带（Braided Solo Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-44mm-cell-magnetic-link",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 44mm GPS + 流动网络 · 磁力表带",
+        "hkd": 2999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "44mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "磁力表带（Magnetic Link）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-44mm-cell-milanese-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 44mm GPS + 流动网络 · 米兰尼斯表带",
+        "hkd": 2999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "44mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "米兰尼斯表带（Milanese Loop）"
+        }
+      },
+      {
+        "id": "fixed-se3-aluminum-44mm-cell-link-bracelet",
+        "sku": "",
+        "partNumber": "",
+        "label": "铝金属 44mm GPS + 流动网络 · 链式表带",
+        "hkd": 4999,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "铝金属",
+          "caseSize": "44mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "链式表带（Link Bracelet）"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixed-watch-ultra-4",
+    "category": "Watch",
+    "name": "Apple Watch Ultra 4",
+    "legacyNames": [],
+    "currency": "HKD",
+    "appleUrl": "https://www.apple.com/hk/shop/buy-watch/apple-watch-ultra",
+    "imageData": "",
+    "updatedAt": "2026-12-16",
+    "source": "fixed-hk",
+    "variants": [
+      {
+        "id": "fixed-ultra4-49mm-cell-alpine-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "49mm GPS + 流动网络 · 高山回环表带",
+        "hkd": 6499,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "49mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "高山回环表带（Alpine Loop）"
+        }
+      },
+      {
+        "id": "fixed-ultra4-49mm-cell-trail-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "49mm GPS + 流动网络 · 越野手环",
+        "hkd": 6499,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "49mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "越野手环（Trail Loop）"
+        }
+      },
+      {
+        "id": "fixed-ultra4-49mm-cell-ocean-band",
+        "sku": "",
+        "partNumber": "",
+        "label": "49mm GPS + 流动网络 · 海洋表带",
+        "hkd": 6499,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "49mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "海洋表带（Ocean Band）"
+        }
+      },
+      {
+        "id": "fixed-ultra4-49mm-cell-titanium-milanese-loop",
+        "sku": "",
+        "partNumber": "",
+        "label": "49mm GPS + 流动网络 · 钛金属米兰尼斯表带",
+        "hkd": 7299,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "material": "钛金属",
+          "caseSize": "49mm",
+          "connectivity": "GPS + 流动网络",
+          "band": "钛金属米兰尼斯表带（Titanium Milanese Loop）"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixed-tv-4k",
+    "category": "TV",
+    "name": "Apple TV 4K",
+    "legacyNames": [],
+    "currency": "HKD",
+    "appleUrl": "https://www.apple.com/hk/shop/buy-tv/apple-tv-4k",
+    "imageData": "",
+    "updatedAt": "2026-12-16",
+    "source": "fixed-hk",
+    "variants": [
+      {
+        "id": "fixed-apple-tv-4k",
+        "sku": "MLFF4ZP-A",
+        "partNumber": "MLFF4ZP/A",
+        "label": "Apple TV 4K",
+        "hkd": 2399,
+        "source": "fixed-hk",
+        "etaType": "stock",
+        "etaText": "固定港币价（2026-12-16 核验）；库存、配送或到店时间请在报价页打开 Apple 页面核对。",
+        "shipDate": "",
+        "deliveryDate": "",
+        "attrs": {
+          "model": "Apple TV 4K"
+        }
+      }
+    ]
+  }
+];
+/* APPLE_CATALOG_END */
+const STATUSES = [
+  ['deposit','已付款'],['purchasing','采购中'],['waiting','待到货'],
+  ['arrived','已到货'],['shipped','已发货'],['done','已完成'],['cancelled','已取消']
+];
+const LEGACY_STATUS_LABEL = {pending:'待付款', aftersale:'售后中'};
+const STATUS_LABEL = {...Object.fromEntries(STATUSES), ...LEGACY_STATUS_LABEL};
+const NEXT_STATUS = {deposit:'purchasing', purchasing:'waiting', waiting:'arrived', arrived:'shipped', shipped:'done'};
+const SHIP_LABEL = {free:'包邮', collect:'顺丰到付', prepaid:'预收运费'};
+const CATEGORY_EMOJI = {iPhone:'📱', iPad:'📲', Watch:'⌚', TV:'📺', Mac:'💻', 其他:'🎁'};
+const CARD_PRESET_VERSION='2026-12-17-hk-cards-v1';
+const HK_CARD_PRESETS=[
+  {
+    id:'demo-tiered-card', name:'示例分段返现卡', currency:'HKD', rewardType:'tiered', resetCycle:'monthly',
+    rate:0.04, capType:'none', monthlyCap:0,
+    tiers:[{limit:10000,rate:0.04},{limit:null,rate:0.004}],
+    ruleNote:'示例规则：首 HK$10,000 为 4%，超出部分 0.4%'
+  },
+  {
+    id:'demo-monthly-cap-card', name:'示例月度上限卡', currency:'HKD', rewardType:'flat', resetCycle:'monthly',
+    rate:0.05, capType:'spend', monthlyCap:3000, tiers:[],
+    ruleNote:'示例规则：每月首 HK$3,000 符合条件消费为 5%'
+  },
+  {
+    id:'demo-no-reset-card', name:'示例长期返现卡', currency:'HKD', rewardType:'flat', resetCycle:'none',
+    rate:0.01, capType:'none', monthlyCap:0, tiers:[],
+    ruleNote:'示例规则：1% 返现，无月度上限'
+  }
+];
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function localDate(d=new Date()){ const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${day}`; }
+function monthNow(){ return localDate().slice(0,7); }
+function r2(n){ return Math.round((Number(n)||0)*100)/100; }
+function rate3(n){ return (Number(n)||0).toFixed(3); }
+function money(n){ return '¥' + r2(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function hkd(n){ return 'HK$' + r2(n).toLocaleString('zh-CN',{maximumFractionDigits:2}); }
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._timer); t._timer=setTimeout(()=>t.classList.remove('show'),2200); }
+function copyText(text){
+  if(navigator.clipboard?.writeText){ return navigator.clipboard.writeText(text).then(()=>toast('报价话术已复制')); }
+  const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('报价话术已复制');
+}
+
+function seedState(){
+  return {
+    version:1,
+    settings:{
+      rate:0.92, rateUpdatedAt:'',
+      shippingText:'默认顺丰发货；包邮/到付以本次确认为准。',
+      unboxText:'默认原封不拆盒；如需拆盒请提前说明。',
+      activateText:'可按客户要求协助激活，具体以双方约定为准。',
+      cardPresetVersion:CARD_PRESET_VERSION,
+      cards:JSON.parse(JSON.stringify(HK_CARD_PRESETS))
+    },
+    products:JSON.parse(JSON.stringify(APPLE_CATALOG)),
+    orders:[]
+  };
+}
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORE_KEY);
+    if(!raw) return seedState();
+    const p=JSON.parse(raw), d=seedState();
+    return {...d,...p, settings:{...d.settings,...(p.settings||{})}, products:Array.isArray(p.products)?p.products:[], orders:Array.isArray(p.orders)?p.orders:[]};
+  }catch(e){ console.error(e); return seedState(); }
+}
+let state=loadState();
+const CARD_PRESET_MIGRATION_KEY='hk-daigou-card-presets-v1';
+function ensureCardPresets(){
+  state.settings ||= {};
+  if(!Array.isArray(state.settings.cards)) state.settings.cards=[];
+  let applied=false;
+  try{ applied=localStorage.getItem(CARD_PRESET_MIGRATION_KEY)==='1'; }catch(e){}
+  if(!applied){
+    HK_CARD_PRESETS.forEach(preset=>{
+      const keyword=preset.name.split(' ')[0];
+      const idx=state.settings.cards.findIndex(c=>c.id===preset.id || (c.name||'').toUpperCase().includes(keyword.toUpperCase()));
+      if(idx>=0){
+        const old=state.settings.cards[idx];
+        state.settings.cards[idx]={...JSON.parse(JSON.stringify(preset)),...old,id:old.id || preset.id};
+      }else{
+        state.settings.cards.push(JSON.parse(JSON.stringify(preset)));
+      }
+    });
+    state.settings.cards=state.settings.cards.filter(c=>{
+      if(c.name!=='示例信用卡') return true;
+      return state.orders.some(o=>!o.demo && o.cardId===c.id);
+    });
+    state.settings.cardPresetVersion=CARD_PRESET_VERSION;
+    save();
+    try{ localStorage.setItem(CARD_PRESET_MIGRATION_KEY,'1'); }catch(e){}
+  }
+}
+ensureCardPresets();
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  catch(e){ toast('保存失败：本地存储空间可能已满，请先导出备份并压缩商品图片'); }
+}
+
+const ui={
+  view:'quote',
+  quote:{productId:'',variantId:'',attrs:{},eta:null,etaPasteOpen:false,etaDraft:'',rate:state.settings.rate,feeMode:'fixed',feeValue:'',shippingMode:'free',shippingFee:0,sf:true,unbox:true,activate:false,note:'',cardId:state.settings.quoteCardId||state.settings.cards[0]?.id||'',cardSpend:'',generatedText:'',dirty:false,manuallyEdited:false},
+  orderQ:'', orderStatus:'active',
+  productQ:'', productCat:'全部',
+  statsMonth:monthNow(), statsAll:false,
+  modalType:'', editingId:'', modalImageData:''
+};
+
+function productById(id){ return state.products.find(p=>p.id===id); }
+function variantOf(p,id){ return p?.variants?.find(v=>v.id===id) || p?.variants?.[0]; }
+function etaText(v){
+  if(!v) return '到货时间待更新。';
+  if(v.etaType==='preorder'){
+    return `预计发货：${v.shipDate || '待官网更新'}；预计送达：${v.deliveryDate || '以官网/物流更新为准'}。${v.etaText||''}`.trim();
+  }
+  return v.etaText || '现货/发货时间以 Apple 结算页为准。';
+}
+function currentQuoteEta(){
+  const v=variantOf(productById(ui.quote.productId),ui.quote.variantId);
+  return ui.quote.eta?.text || etaText(v);
+}
+
+const OPTION_LABELS = {model:'型号', screenSize:'尺寸', caseSize:'表壳尺寸', material:'表壳材质', connectivity:'网络', connection:'网络', capacity:'容量', band:'表带款式', glass:'玻璃版本', color:'颜色', config:'配置'};
+const COLOR_LABELS = {
+  black:'黑色', white:'白色', silver:'银色', gold:'金色', blue:'蓝色', green:'绿色', yellow:'黄色', orange:'橙色', red:'红色', pink:'粉色', purple:'紫色', graphite:'石墨色',
+  midnight:'午夜色', starlight:'星光色', spaceblack:'深空黑色', spacegray:'深空灰色', sierrablue:'山脉蓝色', alpinegreen:'高山绿色', deeppurple:'暗紫色',
+  mistblue:'雾蓝色', glacierblue:'冰川蓝色', lavender:'淡紫色', teal:'青绿色', ultramarine:'群青色', skyblue:'天蓝色', deserttitanium:'沙漠色钛金属',
+  naturaltitanium:'原色钛金属', bluetitanium:'蓝色钛金属', whitetitanium:'白色钛金属', blacktitanium:'黑色钛金属'
+};
+function optionDisplay(key, value){
+  if(key!=='color') return value;
+  const compact=String(value).toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]/g,'');
+  return COLOR_LABELS[compact] || value;
+}
+const OPTION_ORDER = ['model','material','caseSize','connectivity','connection','capacity','band','glass','color','config'];
+const COLOR_PATTERNS = [
+  [/space\s*black|深空黑色?/i,'深空黑色'], [/space\s*gray|深空灰色?/i,'深空灰色'],
+  [/sierra\s*blue|山脉蓝色?/i,'山脉蓝'], [/alpine\s*green|高山绿色?/i,'高山绿'],
+  [/deep\s*purple|暗紫色?/i,'暗紫色'], [/mist\s*blue|雾蓝色?/i,'雾蓝色'],
+  [/night\s*sky|夜空色?/i,'夜空色'], [/star\s*white|星光白色?/i,'星光白'],
+  [/starlight|星光色?/i,'星光色'], [/midnight|午夜色?/i,'午夜色'],
+  [/product\s*red|红色\s*\(PRODUCT\)/i,'红色'], [/burgundy|酒红色?/i,'酒红色'],
+  [/glacier\s*blue|冰川蓝色?/i,'冰川蓝'], [/glacier|冰川色?/i,'冰川色'],
+  [/desert\s*titanium|沙漠色?/i,'沙漠色'], [/natural\s*titanium|原色钛金属?/i,'原色'],
+  [/blue\s*titanium|蓝色钛金属?/i,'蓝色'], [/white\s*titanium|白色钛金属?/i,'白色'],
+  [/black\s*titanium|黑色钛金属?/i,'黑色'], [/ultramarine|群青色?/i,'群青色'],
+  [/sky\s*blue|天蓝色?/i,'天蓝色'], [/lavender|淡紫色?/i,'淡紫色'],
+  [/teal|青绿色?/i,'青绿色'], [/sage|鼠尾草色?/i,'鼠尾草色'],
+  [/graphite|石墨色?/i,'石墨色'], [/silver|银色?/i,'银色'], [/gold|金色?/i,'金色'],
+  [/black|黑色?/i,'黑色'], [/white|白色?/i,'白色'], [/blue|蓝色?/i,'蓝色'],
+  [/green|绿色?/i,'绿色'], [/yellow|黄色?/i,'黄色'], [/orange|橙色?/i,'橙色'],
+  [/red|红色?/i,'红色'], [/pink|粉色?/i,'粉色'], [/purple|紫色?/i,'紫色']
+];
+const attrCache = new WeakMap();
+function normOptionText(s){
+  return String(s || '').replace(/[‑–—]/g,'-').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
+}
+function variantAttrs(p, v){
+  if(!v) return {};
+  if(v.attrs && typeof v.attrs==='object') return {...v.attrs};
+  if(attrCache.has(v)) return attrCache.get(v);
+  let text = normOptionText(v.label).replace(/[（(][^）)]*[）)]/g,' ');
+  const attrs = {};
+  let m;
+  if((m=text.match(/(\d+(?:\.\d+)?)\s*-?\s*inch/i))){ attrs.screenSize=`${m[1]} 英寸`; text=text.replace(m[0],' '); }
+  if((m=text.match(/(\d+)\s*mm/i))){ attrs.caseSize=`${m[1]}mm`; text=text.replace(m[0],' '); }
+  if((m=text.match(/(\d+(?:\.\d+)?\s*(?:GB|TB))/i))){ attrs.capacity=m[1].replace(/\s+/i,'').toUpperCase(); text=text.replace(m[0],' '); }
+  if(/cellular|蜂窝/i.test(text)){
+    attrs.connectivity = /GPS/i.test(text) && !/wi-?fi/i.test(text) ? 'GPS + 蜂窝网络' : 'Wi-Fi + 蜂窝网络';
+  }else if(/wi-?fi/i.test(text)){
+    attrs.connectivity = 'Wi-Fi';
+  }else if(/GPS/i.test(text)){
+    attrs.connectivity = 'GPS';
+  }
+  text=text.replace(/wi-?fi(?:\s*\+\s*cellular)?|gps(?:\s*\+\s*cellular)?|cellular|蜂窝网络?/ig,' ');
+  if(/nano-?texture|纳米纹理/i.test(text)){
+    attrs.glass='纳米纹理玻璃'; text=text.replace(/nano-?texture(?:\s*glass)?|纳米纹理玻璃?/ig,' ');
+  }else if(/standard glass|标准玻璃/i.test(text)){
+    attrs.glass='标准玻璃'; text=text.replace(/standard glass|标准玻璃/ig,' ');
+  }
+  const materials = [
+    [/titanium|钛金属/i,'钛金属'], [/ceramic|陶瓷/i,'陶瓷'],
+    [/aluminum|aluminium|铝金属/i,'铝金属'], [/stainless steel|不锈钢/i,'不锈钢']
+  ];
+  for(const [re,label] of materials){
+    if(re.test(text)){ attrs.material=label; text=text.replace(re,' '); break; }
+  }
+  let color='';
+  for(const [re,label] of COLOR_PATTERNS){
+    if(re.test(text)){ color=label; text=text.replace(re,' '); break; }
+  }
+  if(!color){
+    const parts=text.split(/\s+-\s+/).map(normOptionText).filter(Boolean);
+    if(parts.length>1){
+      const last=parts[parts.length-1];
+      if(last.length<=40 && !/\d|wi-?fi|cellular|glass|inch|mm|GB|TB/i.test(last)) color=last;
+    }
+  }
+  if(!color){
+    let residual=text;
+    const family=normOptionText(p?.name);
+    if(family){
+      residual=residual.replace(new RegExp(family.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),' ');
+    }
+    residual=residual
+      .replace(/\b(iPhone|iPad|Watch|Apple|TV|4K|Wi|Fi|GPS|with|standard|glass|nano|texture|cellular|generation|inch|mm|GB|TB)\b/ig,' ')
+      .replace(/[-–—_·+,，()（）]+/g,' ')
+      .replace(/\s+/g,' ')
+      .trim();
+    if(residual && residual.length<=40 && !/\d/.test(residual) && /[\p{L}\u4e00-\u9fa5]/u.test(residual)) color=residual;
+  }
+  if(color) attrs.color=color;
+  if(!Object.keys(attrs).length) attrs.config=normOptionText(v.label);
+  attrCache.set(v,attrs);
+  return attrs;
+}
+function optionSteps(p){
+  ui.quote.attrs ||= {};
+  const keys = OPTION_ORDER.filter(k => (p.variants||[]).some(v => variantAttrs(p,v)[k]));
+  let eligible = p.variants || [];
+  const steps = keys.map(key => {
+    const options = [...new Set(eligible.map(v => variantAttrs(p,v)[key]).filter(Boolean))];
+    if(!options.includes(ui.quote.attrs[key])) ui.quote.attrs[key]=options[0] || '';
+    const value=ui.quote.attrs[key];
+    eligible=eligible.filter(v => variantAttrs(p,v)[key]===value);
+    return {key,label:OPTION_LABELS[key]||key,options,value};
+  });
+  let selected = eligible.find(v => v.id===ui.quote.variantId) || eligible[0] || p.variants?.[0];
+  if(selected) ui.quote.variantId=selected.id;
+  return {steps,selected};
+}
+function quoteOptionHtml(p){
+  const {steps}=optionSteps(p);
+  const visible=steps.filter(s=>s.options.length>1);
+  if(!visible.length){
+    if((p.variants||[]).length<=1) return '';
+    return `<div class="field"><label>配置</label><select data-q="variant">${(p.variants||[]).map(v=>`<option value="${v.id}" ${v.id===ui.quote.variantId?'selected':''}>${esc(v.label)}${v.hkd?` · ${hkd(v.hkd)}`:''}</option>`).join('')}</select></div>`;
+  }
+  return visible.map(s=>`<div class="field"><label>${esc(s.label)}</label>
+    <select data-q-attr="${esc(s.key)}">${s.options.map(o=>`<option value="${esc(o)}" ${o===s.value?'selected':''}>${esc(optionDisplay(s.key,o))}</option>`).join('')}</select>
+  </div>`).join('');
+}
+function calcQuote(){
+  const p=productById(ui.quote.productId) || state.products[0];
+  const v=variantOf(p,ui.quote.variantId);
+  const hkdPrice=r2(v?.hkd||0), rate=Number(ui.quote.rate||state.settings.rate);
+  const base=r2(hkdPrice*rate);
+  const fee=ui.quote.feeMode==='percent' ? r2(base*(Number(ui.quote.feeValue)||0)/100) : r2(ui.quote.feeValue);
+  const shippingCharged=ui.quote.shippingMode==='prepaid' ? r2(ui.quote.shippingFee) : 0;
+  return {p,v,hkdPrice,rate,base,fee,shippingCharged,total:r2(base+fee+shippingCharged)};
+}
+function orderMonthKey(o){
+  return (o.purchaseDate||o.orderDate||o.createdAt?.slice(0,10)||localDate()).slice(0,7);
+}
+function cardRuleText(card){
+  if(!card) return '';
+  const pct=x=>`${(Number(x||0)*100).toFixed(2)}%`;
+  let rule='';
+  if(card.rewardType==='tiered'){
+    const tiers=normalizeCardTiers(card);
+    rule=tiers.map((t,i)=>t.limit==null
+      ? `超出部分 ${pct(t.rate)}`
+      : `${i===0?'每月首':'下一阶段'} HK$${Number(t.limit).toLocaleString('zh-HK')} 为 ${pct(t.rate)}`
+    ).join('，');
+  }else if(card.capType==='spend' && Number(card.monthlyCap)>0){
+    rule=`${pct(card.rate)}，每月首 HK$${Number(card.monthlyCap).toLocaleString('zh-HK')} 符合条件消费`;
+  }else if(card.capType==='cashback' && Number(card.monthlyCap)>0){
+    rule=`${pct(card.rate)}，每月返现上限 HK$${Number(card.monthlyCap).toLocaleString('zh-HK')}`;
+  }else{
+    rule=`${pct(card.rate)}，无月度上限`;
+  }
+  return `${rule}；${card.resetCycle==='none'?'不按自然月重置':'每月 1 日自动重置'}`;
+}
+function quoteCashbackEstimate(){
+  const c=calcQuote(), q=ui.quote;
+  const spend=q.cardSpend===''||q.cardSpend==null ? c.hkdPrice : r2(q.cardSpend);
+  const card=state.settings.cards.find(x=>x.id===q.cardId) || null;
+  const month=localDate().slice(0,7);
+  const rewards=computeOrderRewards();
+  const period=card?.resetCycle==='none'?'all':month;
+  const periodOrders=card ? state.orders.filter(o=>!o.demo && o.status!=='cancelled' && o.cardId===card.id && (period==='all' || orderMonthKey(o)===period)) : [];
+  const usedCashback=r2(periodOrders.reduce((sum,o)=>sum+(rewards.hkd[o.id]||0),0));
+  const usedSpend=r2(periodOrders.reduce((sum,o)=>sum+orderSpendHkd(o),0));
+  const reward=card ? calculateCardReward(card,spend,{spend:usedSpend,cashback:usedCashback}) : {cashback:0,eligibleSpend:0};
+  const cap=Number(card?.monthlyCap)||0;
+  let remainCap=0, capLabel='额度规则';
+  if(card?.rewardType==='tiered'){
+    const nextTier=normalizeCardTiers(card).find(t=>t.limit!=null && t.limit>usedSpend);
+    remainCap=nextTier?r2(nextTier.limit-usedSpend):0;
+    capLabel=nextTier?'距下一档消费':'已进入后续档位';
+  }else if(card?.capType==='spend'){
+    remainCap=cap?Math.max(0,r2(cap-usedSpend)):0;
+    capLabel='剩余消费额度';
+  }else if(card?.capType==='cashback'){
+    remainCap=cap?Math.max(0,r2(cap-usedCashback)):0;
+    capLabel='剩余返现额度';
+  }else{
+    capLabel=card?.resetCycle==='none'?'重置周期':'月度额度';
+  }
+  return {
+    card,spend,cashbackHkd:reward.cashback,cashbackCny:r2(reward.cashback*c.rate),
+    eligibleSpend:reward.eligibleSpend,cap,usedCashback,usedSpend,remainCap,capLabel,
+    resetLabel:card?.resetCycle==='none'?'长期有效':'每月重置',
+    ruleText:cardRuleText(card),monthOrderCount:periodOrders.length
+  };
+}
+
+function renderQuote(){
+  if(!state.products.length){
+    document.getElementById('quoteContent').innerHTML = `<div class="card empty"><span class="icon">📱</span><b>还没有商品</b><p>先添加 iPhone、Apple Watch 或 Apple TV 的型号和价格。</p><button class="btn primary" data-action="product-new">添加第一个商品</button></div>`;
+    return;
+  }
+  if(!productById(ui.quote.productId)) ui.quote.productId=state.products[0].id;
+  const p=productById(ui.quote.productId);
+  if(!variantOf(p,ui.quote.variantId)) ui.quote.variantId=p.variants?.[0]?.id || '';
+  const cats=['全部',...new Set(state.products.map(x=>x.category).filter(Boolean))];
+  const cat=p.category || '其他';
+  const q=ui.quote;
+  if(!state.settings.cards.some(c=>c.id===q.cardId)) q.cardId=state.settings.cards[0]?.id||'';
+  document.getElementById('quoteContent').innerHTML = `
+    <div class="card">
+      <div class="product-hero">
+        <div class="product-thumb">${p.imageData?`<img src="${p.imageData}" alt="">`:(CATEGORY_EMOJI[p.category]||'🎁')}</div>
+        <div style="min-width:0">
+          <div class="product-title">${esc(p.name)}</div>
+          <div class="price-line">${p.variants?.length? `${hkd(Math.min(...p.variants.map(v=>Number(v.hkd)||0)))} 起`:'请添加配置和价格'}</div>
+        </div>
+      </div>
+      <div class="row3" style="margin-top:13px">
+        <div class="field"><label>品类</label>
+          <select data-q="category">${cats.filter(c=>c!=='全部').map(c=>`<option ${c===cat?'selected':''}>${esc(c)}</option>`).join('')}</select>
+        </div>
+        <div class="field" style="grid-column:span 2"><label>型号</label>
+          <select data-q="product">${state.products.filter(x=>(x.category||'其他')===cat).map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
+        </div>
+      </div>
+      ${quoteOptionHtml(p)}
+      <div class="eta-box">
+        <div id="quoteEtaText">🕒 ${esc(quoteEtaLine() || '未识别到具体到货时间；可打开 Apple 页面核对，或复制配送文字自动识别。')}</div>
+        <div class="btn-row" style="margin-top:10px">
+          ${p.appleUrl?`<a class="btn small green" href="${esc(p.appleUrl)}" target="_blank" rel="noreferrer">打开 Apple 查库存/到货</a>`:''}
+          <button class="btn small" data-action="quote-eta-paste">粘贴到货文字识别</button>
+          ${q.eta?`<button class="btn small" data-action="quote-eta-clear">恢复默认时间</button>`:''}
+        </div>
+        ${q.etaPasteOpen?`<div style="margin-top:10px">
+          <textarea id="etaPasteText" placeholder="在 Apple 页面复制配送/取货日期后，粘贴到这里；也可以直接粘贴整段页面文字。">${esc(q.etaDraft||'')}</textarea>
+          <div class="btn-row" style="margin-top:8px">
+            <button class="btn small primary" data-action="quote-eta-parse">识别日期</button>
+            <button class="btn small" data-action="quote-eta-close">收起</button>
+          </div>
+        </div>`:''}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>报价参数</h3>
+      <div class="row">
+        <div class="field"><label>汇率（3位小数）</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input style="flex:1;min-width:0" type="number" step="0.001" data-q-input="rate" value="${esc(rate3(q.rate))}">
+            <button type="button" class="btn small" data-action="update-rate">更新汇率</button>
+          </div>
+        </div>
+        <div class="field"><label>代购费方式</label>
+          <select data-q-input="feeMode"><option value="fixed" ${q.feeMode==='fixed'?'selected':''}>固定金额</option><option value="percent" ${q.feeMode==='percent'?'selected':''}>按人民币比例</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label>${q.feeMode==='percent'?'代购费率 %':'代购费 ¥'}</label><input type="number" step="0.01" data-q-input="feeValue" value="${esc(q.feeValue)}"></div>
+        <div class="field"><label>运费方式</label>
+          <select data-q-input="shippingMode">
+            <option value="free" ${q.shippingMode==='free'?'selected':''}>包邮</option>
+            <option value="collect" ${q.shippingMode==='collect'?'selected':''}>顺丰到付</option>
+            <option value="prepaid" ${q.shippingMode==='prepaid'?'selected':''}>预收运费</option>
+          </select>
+        </div>
+      </div>
+      ${q.shippingMode==='prepaid'?`<div class="field"><label>预收运费 ¥</label><input type="number" step="0.01" data-q-input="shippingFee" value="${esc(q.shippingFee)}"></div>`:''}
+      <div class="checks">
+        <label class="check"><input type="checkbox" data-q-check="unbox" ${q.unbox?'checked':''}><span>包含原封/拆盒说明</span></label>
+        <label class="check"><input type="checkbox" data-q-check="activate" ${q.activate?'checked':''}><span>包含激活说明</span></label>
+      </div>
+      <div class="field"><label>附加说明（可选）</label><textarea data-q-input="note" placeholder="例如：颜色、容量、库存确认、客户特殊要求">${esc(q.note)}</textarea></div>
+    </div>
+
+    <div class="card private-box">
+      <div class="list-top">
+        <h3 style="margin:0">信用卡返现预估</h3>
+        <span class="badge">仅自己可见</span>
+      </div>
+      ${state.settings.cards.length?`<div class="form-grid g2" style="margin-top:10px">
+        <div class="field"><label>付款信用卡</label>
+          <select data-q-input="cardId">${state.settings.cards.map(c=>`<option value="${c.id}" ${q.cardId===c.id?'selected':''}>${esc(c.name)}（${(c.rate*100).toFixed(2)}%）</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>返现消费额 HK$</label><input type="number" step="0.01" data-q-input="cardSpend" value="${q.cardSpend===''?esc(calcQuote().hkdPrice):esc(q.cardSpend)}"></div>
+      </div>`:''}
+      <div id="quoteCashback"></div>
+    </div>
+
+    <div class="card">
+      <div id="quoteNumbers"></div>
+      <div class="list-top" style="margin:12px 0 7px">
+        <label for="quoteText" style="margin:0">报价文案（生成后可手动微调）</label>
+        <span class="badge pending" id="quoteDirtyHint" ${q.dirty?'':'hidden'}>参数已修改，请刷新</span>
+      </div>
+      <textarea class="quote" id="quoteText" placeholder="确认型号、代购费、运费、拆盒/激活选项后，点击“生成报价文案”。">${esc(q.generatedText||'')}</textarea>
+      <div class="btn-row">
+        <button class="btn primary" data-action="generate-quote">生成报价文案</button>
+        <button class="btn" data-action="copy-quote">复制文案</button>
+        <button class="btn green" data-action="quote-to-order">转成订单</button>
+      </div>
+    </div>`;
+  renderQuoteResult();
+}
+function quoteTitle(p,v){
+  const label=v?.label||'';
+  const model=v?.attrs?.model;
+  if(model && label.includes(model)) return label;
+  if(p?.name && label.includes(p.name)) return label;
+  return `${p?.name||''} ${label}`.trim();
+}
+function quoteEtaLine(){
+  const q=ui.quote;
+  if(q.eta?.text) return q.eta.text;
+  const p=productById(q.productId);
+  const v=variantOf(p,q.variantId);
+  if(v?.etaType==='preorder' && (v.shipDate || v.deliveryDate || v.etaText)) return etaText(v);
+  const custom=(v?.etaText||'').trim();
+  if(custom && !/固定港币价|价格来自 Apple|发货\/取货时间以|发货时间以.*结算页|库存、配送或到店时间/.test(custom)) return custom;
+  return '';
+}
+function quoteText(){
+  const {p,v,hkdPrice,rate,base,fee,shippingCharged,total}=calcQuote();
+  const q=ui.quote, s=state.settings;
+  const ship = q.shippingMode==='free' ? '包邮，顺丰发货' : q.shippingMode==='collect' ? '顺丰到付，运费由买家承担' : `预收顺丰运费 ${money(shippingCharged)}`;
+  const eta=quoteEtaLine();
+  const lines=[
+    `【${quoteTitle(p,v)}】`,
+    `港币价格：${hkd(hkdPrice)}`,
+    `人民币参考：${money(base)}（参考汇率 ${rate3(rate)}，实际以付款/结算汇率为准）`,
+    `代购费：${money(fee)}${q.feeMode==='percent'?`（${q.feeValue}%）`:''}`,
+    `运费：${ship}`
+  ];
+  if(eta) lines.push(`预计时间：${eta}`);
+  if(q.unbox && s.unboxText) lines.push(s.unboxText);
+  if(q.activate && s.activateText) lines.push(s.activateText);
+  if(q.note.trim()) lines.push(q.note.trim());
+  lines.push(`本次合计：${money(total)}${q.shippingMode==='collect'?'（顺丰运费到付）':''}。`);
+  return lines.join('\n');
+}
+function quoteFeeValid(){
+  const fee=ui.quote.feeValue;
+  return fee!=='' && fee!=null && Number.isFinite(Number(fee));
+}
+function markQuoteDirty(){
+  if(!ui.quote.generatedText) return;
+  if(ui.quote.manuallyEdited || !quoteFeeValid()){
+    ui.quote.dirty=true;
+    return;
+  }
+  ui.quote.generatedText=quoteText();
+  ui.quote.dirty=false;
+  const ta=document.getElementById('quoteText');
+  if(ta && document.activeElement!==ta) ta.value=ui.quote.generatedText;
+}
+function generateQuoteText(){
+  if(!quoteFeeValid()){
+    toast('请先填写代购费；如果本次免代购费，请填写 0');
+    const feeInput=document.querySelector('[data-q-input="feeValue"]');
+    feeInput?.focus();
+    return;
+  }
+  ui.quote.manuallyEdited=false;
+  ui.quote.generatedText=quoteText();
+  ui.quote.dirty=false;
+  const ta=document.getElementById('quoteText');
+  if(ta) ta.value=ui.quote.generatedText;
+  const hint=document.getElementById('quoteDirtyHint');
+  if(hint) hint.hidden=true;
+}
+function renderQuoteResult(){
+  const c=calcQuote();
+  const nums=document.getElementById('quoteNumbers');
+  const cashbox=document.getElementById('quoteCashback');
+  if(!nums) return;
+  nums.innerHTML=`
+    <div class="result-numbers">
+      <div class="metric"><span>港币价</span><b>${hkd(c.hkdPrice)}</b></div>
+      <div class="metric"><span>人民币货值</span><b>${money(c.base)}</b></div>
+      <div class="metric"><span>代购费</span><b>${money(c.fee)}</b></div>
+      <div class="metric"><span>运费</span><b>${c.shippingMode==='collect'?'到付':money(c.shippingCharged)}</b></div>
+    </div>
+    <div class="total"><span>对客报价合计${c.shippingMode==='collect'?'（不含到付运费）':''}</span><b>${money(c.total)}</b></div>`;
+  if(cashbox){
+    const cb=quoteCashbackEstimate();
+    if(!cb.card){
+      cashbox.innerHTML='<p class="muted" style="margin:0">还没有信用卡。请到「设置」添加返现比例和月度上限；这里的返现仅用于自己估算，不会进入客户报价文案。</p>';
+    }else{
+      let limitText='无上限';
+      if(cb.card.rewardType==='tiered' && cb.remainCap>0) limitText=`${hkd(cb.remainCap)} 到下一档`;
+      else if(cb.card.capType==='spend' && cb.cap>0) limitText=`${hkd(cb.remainCap)} / ${hkd(cb.cap)}`;
+      else if(cb.card.capType==='cashback' && cb.cap>0) limitText=`${hkd(cb.remainCap)} / ${hkd(cb.cap)}`;
+      else limitText=cb.resetLabel;
+      cashbox.innerHTML=`
+        <div class="cb-grid">
+          <div><span>本单返现</span><b style="color:var(--green)">${hkd(cb.cashbackHkd)}</b></div>
+          <div><span>约合人民币</span><b>${money(cb.cashbackCny)}</b></div>
+          <div><span>${esc(cb.capLabel)}</span><b style="font-size:13px">${limitText}</b></div>
+        </div>
+        <div class="muted">${esc(cb.ruleText)}。当前周期已消费 ${hkd(cb.usedSpend)}、${cb.monthOrderCount} 单；实际以银行入账为准，转订单后自动计入利润。</div>`;
+    }
+  }
+  const hint=document.getElementById('quoteDirtyHint');
+  if(hint) hint.hidden=!ui.quote.dirty;
+}
+function applyQuoteEtaText(text){
+  const parsed=parseFulfillmentText(text);
+  if(!parsed) return false;
+  ui.quote.eta={...parsed,checkedAt:new Date().toISOString()};
+  ui.quote.etaPasteOpen=false;
+  ui.quote.etaDraft='';
+  markQuoteDirty();
+  renderQuote();
+  return true;
+}
+async function pasteQuoteEta(){
+  let text='';
+  try { text=await navigator.clipboard.readText(); } catch(e) { text=''; }
+  if(text && applyQuoteEtaText(text)){ toast('已识别 Apple 到货时间'); return; }
+  ui.quote.etaDraft=text;
+  ui.quote.etaPasteOpen=true;
+  renderQuote();
+  toast(text?'未识别到日期，请粘贴包含配送/取货日期的文字':'请长按粘贴 Apple 到货文字');
+}
+
+function orderPrefillFromQuote(){
+  const c=calcQuote(), q=ui.quote, v=c.v;
+  return {
+    status:'deposit', customerName:'', wechat:'', xianyuNo:'', phoneTail:'', address:'',
+    category:c.p.category, productName:c.p.name, variantLabel:v?.label||'',
+    hkdPrice:c.hkdPrice, rate:c.rate, cnyBase:c.base, feeAmount:c.fee,
+    shippingMode:q.shippingMode, shippingCharged:c.shippingCharged, shippingCost:0,
+    totalQuote:c.total, deposit:0, finalPaid:0, costCny:c.base, platformFee:0, otherCost:0,
+    cardId:q.cardId||state.settings.cards[0]?.id||'', cardSpend:q.cardSpend===''||q.cardSpend==null?c.hkdPrice:r2(q.cardSpend), cardSpendCurrency:'HKD', cashbackManual:null, cashbackCurrency:'HKD',
+    orderDate:localDate(), purchaseDate:'', shipDate:'', arrivedDate:'', deliveryDate:'', trackingNo:'',
+    etaNote:quoteEtaLine(), unboxOption:q.unbox?'原封不拆':'待确认', activateOption:q.activate?'可协助激活':'待确认', notes:q.note
+  };
+}
+
+function demoDateOffset(days){
+  const d=new Date();
+  d.setDate(d.getDate()+days);
+  return localDate(d);
+}
+function seedDemoOrders(){
+  const oldDemoCount=state.orders.filter(o=>o.demo).length;
+  if(oldDemoCount){
+    if(!confirm('已有示例订单，确定清除旧示例并重新生成？')) return;
+    state.orders=state.orders.filter(o=>!o.demo);
+  }else if(state.orders.length && !confirm('将追加 6 条示例订单，不会影响真实订单，是否继续？')){
+    return;
+  }
+
+  const rate=Number(state.settings.rate)||0.92;
+  const cardId=state.settings.cards[0]?.id||'';
+  const productConfigs=[
+    {nameKey:'iPhone 18 Pro',labelKey:'Pro Max 256GB 酒红色',fallbackName:'iPhone 18 Pro / Pro Max',fallbackLabel:'iPhone 18 Pro Max 256GB 酒红色',hkd:11499},
+    {nameKey:'Series 12',labelKey:'42mm GPS + 流动网络 · 运动表带',fallbackName:'Apple Watch Series 12',fallbackLabel:'铝金属 42mm GPS + 流动网络 · 运动表带',hkd:3999},
+    {nameKey:'iPhone 18 Pro',labelKey:'Pro 512GB 银色',fallbackName:'iPhone 18 Pro / Pro Max',fallbackLabel:'iPhone 18 Pro 512GB 银色',hkd:12299},
+    {nameKey:'Apple TV',labelKey:'Apple TV 4K',fallbackName:'Apple TV 4K',fallbackLabel:'Apple TV 4K',hkd:2399},
+    {nameKey:'SE 3',labelKey:'44mm GPS · 运动表带',fallbackName:'Apple Watch SE 3',fallbackLabel:'铝金属 44mm GPS · 运动表带',hkd:2199},
+    {nameKey:'Ultra 4',labelKey:'海洋表带',fallbackName:'Apple Watch Ultra 4',fallbackLabel:'49mm GPS + 流动网络 · 海洋表带',hkd:6499}
+  ];
+  const pickVariant=(nameKey,labelKey,fallbackName,fallbackLabel,fallbackHkd)=>{
+    const p=state.products.find(x=>(x.name||'').includes(nameKey));
+    const v=p?.variants?.find(x=>(x.label||'').includes(labelKey)) || p?.variants?.[0];
+    return {
+      category:p?.category||'其他',
+      productName:p?.name||fallbackName,
+      variantLabel:v?.label||fallbackLabel,
+      hkd:Number(v?.hkd||fallbackHkd)
+    };
+  };
+
+  const make=(i,cfg)=>{
+    const pc=productConfigs[i-1];
+    const picked=pickVariant(pc.nameKey,pc.labelKey,pc.fallbackName,pc.fallbackLabel,pc.hkd);
+    const base=r2(picked.hkd*rate);
+    const fee=r2(cfg.fee||0);
+    const shippingCharged=cfg.shippingMode==='prepaid'?r2(cfg.shippingFee||0):0;
+    const total=r2(base+fee+shippingCharged);
+    const paid=cfg.unpaid?0:total;
+    const orderDate=cfg.orderDate||demoDateOffset(-i);
+    return {
+      id:`demo-order-${i}-${Date.now()}`,
+      code:`DEMO-${String(i).padStart(3,'0')}`,
+      demo:true,
+      createdAt:new Date(orderDate+'T10:00:00+08:00').toISOString(),
+      updatedAt:new Date().toISOString(),
+      status:cfg.status,
+      customerName:cfg.customerName,
+      wechat:cfg.wechat,
+      xianyuNo:cfg.xianyuNo,
+      phoneTail:cfg.phoneTail,
+      address:cfg.address,
+      category:picked.category,
+      productName:picked.productName,
+      variantLabel:picked.variantLabel,
+      hkdPrice:picked.hkd,
+      rate,
+      cnyBase:base,
+      feeAmount:fee,
+      shippingMode:cfg.shippingMode,
+      shippingCharged,
+      shippingCost:r2(cfg.shippingCost||0),
+      costCny:base,
+      platformFee:r2(cfg.platformFee ?? total*0.01),
+      otherCost:r2(cfg.otherCost||0),
+      totalQuote:total,
+      deposit:paid,
+      finalPaid:0,
+      orderDate,
+      purchaseDate:cfg.purchaseDate||'',
+      shipDate:cfg.shipDate||'',
+      arrivedDate:cfg.arrivedDate||'',
+      deliveryDate:cfg.deliveryDate||'',
+      trackingNo:cfg.trackingNo||'',
+      etaNote:cfg.etaNote||'',
+      unboxOption:cfg.unboxOption||'原封不拆',
+      activateOption:cfg.activateOption||'待确认',
+      notes:cfg.notes||'',
+      cardId,
+      cardSpend:base,
+      cashbackManual:null
+    };
+  };
+
+  const demoOrders=[
+    make(1,{
+      status:'deposit', customerName:'示例客户', wechat:'demo_wechat', xianyuNo:'DEMO-XY-0000', phoneTail:'0000',
+      address:'公开示例地址（已脱敏）', shippingMode:'free', shippingCost:22, fee:200,
+      orderDate:demoDateOffset(0), etaNote:'已收款，等待采购；原封不拆。', notes:'客户要求顺丰发货，颜色已确认。',
+      unboxOption:'原封不拆', activateOption:'不激活'
+    }),
+    make(2,{
+      status:'purchasing', customerName:'示例客户', wechat:'demo_wechat', xianyuNo:'DEMO-XY-0000', phoneTail:'0000',
+      address:'公开示例地址（已脱敏）', shippingMode:'collect', fee:180,
+      orderDate:demoDateOffset(-1), purchaseDate:demoDateOffset(0),
+      etaNote:`预计 ${demoDateOffset(2)} 左右发货，到店后检查外观。`, notes:'GPS + 流动网络，运动表带。',
+      unboxOption:'原封不拆', activateOption:'可协助激活'
+    }),
+    make(3,{
+      status:'waiting', customerName:'示例客户', wechat:'demo_wechat', xianyuNo:'DEMO-XY-0000', phoneTail:'0000',
+      address:'公开示例地址（已脱敏）', shippingMode:'prepaid', shippingFee:25, shippingCost:23, fee:220,
+      orderDate:demoDateOffset(-3), purchaseDate:demoDateOffset(-2),
+      etaNote:`官网预订中，预计 ${demoDateOffset(4)} 到店。`, notes:'512GB 银色；到店后先拍照确认。',
+      unboxOption:'原封不拆', activateOption:'不激活'
+    }),
+    make(4,{
+      status:'arrived', customerName:'示例客户', wechat:'demo_wechat', xianyuNo:'DEMO-XY-0000', phoneTail:'0000',
+      address:'公开示例地址（已脱敏）', shippingMode:'free', shippingCost:20, fee:120,
+      orderDate:demoDateOffset(-5), purchaseDate:demoDateOffset(-4), arrivedDate:demoDateOffset(0),
+      etaNote:'已到店，待联系客户安排顺丰。', notes:'Apple TV 已验货，外盒完好。',
+      unboxOption:'原封不拆', activateOption:'待确认'
+    }),
+    make(5,{
+      status:'shipped', customerName:'示例客户', wechat:'demo_wechat', xianyuNo:'DEMO-XY-0000', phoneTail:'0000',
+      address:'公开示例地址（已脱敏）', shippingMode:'free', shippingCost:18, fee:160,
+      orderDate:demoDateOffset(-7), purchaseDate:demoDateOffset(-6), arrivedDate:demoDateOffset(-1), shipDate:demoDateOffset(0),
+      trackingNo:'DEMO-SF-0000', etaNote:'已发顺丰，预计 1-2 日送达。', notes:'客户要求发货前拍快递面单。',
+      unboxOption:'按要求拆盒', activateOption:'可协助激活'
+    }),
+    make(6,{
+      status:'done', customerName:'示例客户', wechat:'demo_wechat', xianyuNo:'DEMO-XY-0000', phoneTail:'0000',
+      address:'公开示例地址（已脱敏）', shippingMode:'collect', fee:260,
+      orderDate:demoDateOffset(-12), purchaseDate:demoDateOffset(-11), arrivedDate:demoDateOffset(-9),
+      shipDate:demoDateOffset(-9), deliveryDate:demoDateOffset(-8),
+      trackingNo:'DEMO-SF-0000', etaNote:'已签收，交易完成。', notes:'复购客户，已确认无需激活。',
+      unboxOption:'原封不拆', activateOption:'不激活'
+    })
+  ];
+
+  state.orders.push(...demoOrders);
+  ui.orderStatus='all';
+  save();
+  renderOrders();
+  renderStats();
+  toast('已生成 6 条示例订单，可点击状态按钮体验');
+}
+function clearDemoOrders(){
+  const count=state.orders.filter(o=>o.demo).length;
+  if(!count){ toast('当前没有示例订单'); return; }
+  if(!confirm(`确定清除 ${count} 条示例订单？真实订单不会被删除。`)) return;
+  state.orders=state.orders.filter(o=>!o.demo);
+  save();
+  renderOrders();
+  renderStats();
+  toast('示例订单已清除');
+}
+
+function renderOrders(){
+  const q=ui.orderQ.trim().toLowerCase();
+  const chips=[['all','全部'],['active','进行中'],...STATUSES.filter(s=>!['done','cancelled'].includes(s[0])),['done','已完成'],['cancelled','已取消']];
+  document.getElementById('statusChips').innerHTML = chips.map(([k,label])=>`<button class="chip ${ui.orderStatus===k?'active':''}" data-order-status="${k}">${label}</button>`).join('');
+  let list=[...state.orders].sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+  if(ui.orderStatus==='active') list=list.filter(o=>!['done','cancelled'].includes(o.status));
+  else if(ui.orderStatus!=='all') list=list.filter(o=>o.status===ui.orderStatus);
+  if(q) list=list.filter(o=>[o.productName,o.variantLabel,o.customerName,o.wechat,o.xianyuNo,o.phoneTail,o.trackingNo,o.notes,o.etaNote].join(' ').toLowerCase().includes(q));
+  const el=document.getElementById('orderList');
+  if(!list.length){ el.innerHTML=`<div class="card empty"><span class="icon">📦</span><b>暂无订单</b><p>报价后可一键转订单，也可以手动新增；还可以先生成示例订单体验流转。</p><button class="btn primary" data-action="seed-demo-orders">生成 6 条示例订单</button></div>`; return; }
+  el.innerHTML=list.map(o=>{
+    const next=NEXT_STATUS[o.status];
+    const orderTitle=/^(iPhone|iPad|Apple TV|Mac)/.test(o.variantLabel||'') ? o.variantLabel : `${o.productName||''} ${o.variantLabel||''}`.trim();
+    return `<div class="card list-card">
+      <div class="list-top">
+        <div style="min-width:0"><div class="list-title">${esc(orderTitle)}</div>
+          <div class="list-sub">${esc(o.code||'')} · ${esc(o.wechat||o.customerName||'未填微信')}${o.xianyuNo?` · ${esc(o.xianyuNo)}`:''}</div></div>
+        <span class="badge ${esc(o.status)}">${STATUS_LABEL[o.status]||o.status}</span>
+      </div>
+      <dl class="kv">
+        <dt>报价</dt><dd>${money(o.totalQuote)}${o.shippingMode==='collect'?' · 顺丰到付':o.shippingMode==='free'?' · 包邮':''}</dd>
+        <dt>收款</dt><dd>${money(r2(o.deposit)+r2(o.finalPaid))}${r2(o.deposit)+r2(o.finalPaid)<r2(o.totalQuote)?' · <b style="color:var(--orange)">未收齐</b>':''}</dd>
+        <dt>到货</dt><dd>${esc(o.arrivedDate||o.etaNote||o.deliveryDate||'时间待更新')}</dd>
+        ${o.trackingNo?`<dt>快递</dt><dd>${esc(o.trackingNo)}</dd>`:''}
+        ${o.address?`<dt>地址</dt><dd>${esc(o.address)}</dd>`:''}
+      </dl>
+      <div class="actions">
+        <button class="btn small" data-action="order-edit" data-id="${o.id}">编辑/详情</button>
+        ${next?`<button class="btn small green" data-action="order-advance" data-id="${o.id}" data-next="${next}">标记为${STATUS_LABEL[next]}</button>`:''}
+        <button class="btn small red" data-action="order-delete" data-id="${o.id}">删除</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function orderFormHtml(o){
+  const spendHkd=orderSpendHkd(o);
+  const cardOpts=state.settings.cards.map(c=>`<option value="${c.id}" ${o.cardId===c.id?'selected':''}>${esc(c.name)}</option>`).join('');
+  const sel=(v,cur)=>v===cur?'selected':'';
+  const statusOptions=[...STATUSES];
+  if(o.status && !statusOptions.some(([k])=>k===o.status)) statusOptions.push([o.status, STATUS_LABEL[o.status]||o.status]);
+  return `
+  <div class="order-form">
+    <div class="form-grid g3">
+      <div class="field"><label>状态</label><select name="status">${statusOptions.map(([k,l])=>`<option value="${k}" ${sel(k,o.status)}>${l}</option>`).join('')}</select></div>
+      <div class="field"><label>下单</label><input type="date" name="orderDate" value="${esc(o.orderDate)}"></div>
+      <div class="field"><label>采购</label><input type="date" name="purchaseDate" value="${esc(o.purchaseDate)}"></div>
+    </div>
+
+    <div class="form-section">客户与收货</div>
+    <div class="form-grid g2">
+      <div class="field"><label>微信昵称</label><input name="wechat" value="${esc(o.wechat)}"></div>
+      <div class="field"><label>闲鱼订单号</label><input name="xianyuNo" value="${esc(o.xianyuNo)}"></div>
+    </div>
+    <div class="field"><label>收货地址</label><textarea name="address">${esc(o.address)}</textarea></div>
+
+    <div class="form-section">商品与报价</div>
+    <div class="form-grid g2">
+      <div class="field"><label>品类</label><input name="category" value="${esc(o.category)}"></div>
+      <div class="field"><label>型号</label><input name="productName" value="${esc(o.productName)}"></div>
+    </div>
+    <div class="field"><label>配置</label><input name="variantLabel" value="${esc(o.variantLabel)}"></div>
+    <div class="form-grid g3">
+      <div class="field"><label>港币价</label><input type="number" step="0.01" name="hkdPrice" value="${esc(o.hkdPrice)}"></div>
+      <div class="field"><label>汇率</label><input type="number" step="0.001" name="rate" value="${esc(rate3(o.rate))}"></div>
+      <div class="field"><label>货值</label><input type="number" step="0.01" name="cnyBase" value="${esc(o.cnyBase)}"></div>
+    </div>
+    <div class="form-grid g3">
+      <div class="field"><label>代购费</label><input type="number" step="0.01" name="feeAmount" value="${esc(o.feeAmount)}"></div>
+      <div class="field"><label>总价</label><input type="number" step="0.01" name="totalQuote" value="${esc(o.totalQuote)}"></div>
+      <div class="field"><label>运费</label><select name="shippingMode"><option value="free" ${sel('free',o.shippingMode)}>包邮</option><option value="collect" ${sel('collect',o.shippingMode)}>到付</option><option value="prepaid" ${sel('prepaid',o.shippingMode)}>预收</option></select></div>
+    </div>
+    <div class="form-grid g3">
+      <div class="field"><label>运费成本</label><input type="number" step="0.01" name="shippingCost" value="${esc(o.shippingCost)}"></div>
+      <div class="field"><label>手续费</label><input type="number" step="0.01" name="platformFee" value="${esc(o.platformFee)}"></div>
+      <div class="field"><label>其他成本</label><input type="number" step="0.01" name="otherCost" value="${esc(o.otherCost)}"></div>
+    </div>
+
+    <div class="form-section">到货与发货</div>
+    <div class="field"><label>到货/发货说明</label><textarea name="etaNote">${esc(o.etaNote)}</textarea></div>
+    <div class="field"><label>快递单号</label><input name="trackingNo" value="${esc(o.trackingNo)}"></div>
+    <div class="form-grid g2">
+      <div class="field"><label>拆盒</label><select name="unboxOption"><option ${sel('原封不拆',o.unboxOption)}>原封不拆</option><option ${sel('按要求拆盒',o.unboxOption)}>按要求拆盒</option><option ${sel('待确认',o.unboxOption)}>待确认</option></select></div>
+      <div class="field"><label>激活</label><select name="activateOption"><option ${sel('不激活',o.activateOption)}>不激活</option><option ${sel('可协助激活',o.activateOption)}>可协助激活</option><option ${sel('待确认',o.activateOption)}>待确认</option></select></div>
+    </div>
+
+    <div class="form-section">信用卡返现</div>
+    <div class="form-grid g2">
+      <div class="field"><label>付款信用卡</label><select name="cardId"><option value="">不使用</option>${cardOpts}</select></div>
+      <div class="field"><label>返现消费额 HK$</label><input type="number" step="0.01" name="cardSpend" value="${esc(spendHkd)}"></div>
+    </div>
+    <div class="field"><label>手动返现 HK$（留空按卡片规则自动计算）</label><input type="number" step="0.01" name="cashbackManual" placeholder="自动计算" value="${o.cashbackManual===''||o.cashbackManual==null?'':esc(o.cashbackManual)}"></div>
+
+    <div class="form-section">沟通备注</div>
+    <div class="field"><textarea name="notes">${esc(o.notes)}</textarea></div>
+
+    <input type="hidden" name="customerName" value="${esc(o.customerName)}">
+    <input type="hidden" name="phoneTail" value="${esc(o.phoneTail)}">
+    <input type="hidden" name="shippingCharged" value="${esc(o.shippingCharged)}">
+    <input type="hidden" name="costCny" value="${esc(o.costCny)}">
+    <input type="hidden" name="shipDate" value="${esc(o.shipDate)}">
+    <input type="hidden" name="arrivedDate" value="${esc(o.arrivedDate)}">
+    <input type="hidden" name="deliveryDate" value="${esc(o.deliveryDate)}">
+  </div>`;
+}
+function openOrderModal(id){
+  ui.modalType='order'; ui.editingId=id||'';
+  const existing=id?state.orders.find(o=>o.id===id):null;
+  const base={code:'DG'+localDate().replaceAll('-','').slice(4)+String(Math.floor(Math.random()*900)+100),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  const o=existing || {...base,...(ui.prefillOrder||{})};
+  if(!existing) ui.prefillOrder=null;
+  document.getElementById('modalTitle').textContent=id?'编辑订单':'新增订单';
+  document.getElementById('modalBody').innerHTML=orderFormHtml(o);
+  document.getElementById('modalSubmit').textContent='保存订单';
+  showModal();
+}
+function saveOrder(form){
+  const fd=new FormData(form);
+  const num=k=>r2(fd.get(k));
+  const id=ui.editingId || uid();
+  const old=ui.editingId?state.orders.find(o=>o.id===id):{};
+  const status=fd.get('status');
+  const totalQuote=num('totalQuote');
+  const data={
+    ...old,
+    id,
+    code:fd.get('code')||old.code||('DG'+Date.now().toString().slice(-6)),
+    createdAt:old.createdAt||new Date().toISOString(),
+    updatedAt:new Date().toISOString(),
+    status, orderDate:fd.get('orderDate'),
+    customerName:fd.get('customerName')||'', wechat:fd.get('wechat'), xianyuNo:fd.get('xianyuNo'), phoneTail:fd.get('phoneTail')||'', address:fd.get('address'),
+    category:fd.get('category'), productName:fd.get('productName'), variantLabel:fd.get('variantLabel'),
+    hkdPrice:num('hkdPrice'), rate:Number(fd.get('rate'))||0, cnyBase:num('cnyBase'), feeAmount:num('feeAmount'), totalQuote,
+    shippingMode:fd.get('shippingMode'), shippingCharged:num('shippingCharged'), shippingCost:num('shippingCost'), costCny:num('costCny'),
+    deposit:status==='cancelled'?r2(old.deposit||0):totalQuote, finalPaid:0, platformFee:num('platformFee'), otherCost:num('otherCost'),
+    purchaseDate:fd.get('purchaseDate'), shipDate:fd.get('shipDate'), arrivedDate:fd.get('arrivedDate'), deliveryDate:fd.get('deliveryDate'),
+    trackingNo:fd.get('trackingNo'), etaNote:fd.get('etaNote'), unboxOption:fd.get('unboxOption'), activateOption:fd.get('activateOption'),
+    cardId:fd.get('cardId'), cardSpend:num('cardSpend'), cardSpendCurrency:'HKD',
+    cashbackManual:fd.get('cashbackManual')===''?null:num('cashbackManual'), cashbackCurrency:'HKD',
+    notes:fd.get('notes')
+  };
+  if(ui.editingId){ const i=state.orders.findIndex(o=>o.id===id); state.orders[i]=data; }
+  else state.orders.push(data);
+  save(); closeModal(); renderOrders(); renderStats(); toast('订单已保存');
+}
+
+function normalizeCardTiers(card){
+  if(card.rewardType!=='tiered') return [];
+  let tiers=Array.isArray(card.tiers)?card.tiers.filter(t=>Number(t.rate)>=0):[];
+  if(!tiers.length){
+    tiers=[
+      {limit:Number(card.monthlyCap)||0,rate:Number(card.rate)||0},
+      {limit:null,rate:Number(card.afterRate)||0}
+    ];
+  }
+  return tiers
+    .map(t=>({limit:t.limit===null||t.limit===''||t.limit==null?null:Number(t.limit),rate:Number(t.rate)||0}))
+    .sort((a,b)=>(a.limit??Infinity)-(b.limit??Infinity));
+}
+function calculateCardReward(card, spendHkd, used={spend:0,cashback:0}){
+  const spend=Math.max(0,Number(spendHkd)||0);
+  const usedSpend=Math.max(0,Number(used.spend)||0);
+  const usedCashback=Math.max(0,Number(used.cashback)||0);
+  let cashback=0, eligibleSpend=spend;
+  if(card?.rewardType==='tiered'){
+    const tiers=normalizeCardTiers(card);
+    let start=0;
+    tiers.forEach(t=>{
+      const end=t.limit==null?Infinity:Math.max(start,Number(t.limit)||0);
+      const portion=Math.max(0,Math.min(usedSpend+spend,end)-Math.max(usedSpend,start));
+      cashback += portion*t.rate;
+      start=end;
+    });
+  }else{
+    eligibleSpend=spend;
+    const cap=Number(card?.monthlyCap)||0;
+    if(card?.capType==='spend' && cap>0){
+      eligibleSpend=Math.min(spend,Math.max(0,cap-usedSpend));
+    }
+    cashback=eligibleSpend*(Number(card?.rate)||0);
+    if(card?.capType==='cashback' && cap>0){
+      cashback=Math.min(cashback,Math.max(0,cap-usedCashback));
+    }
+  }
+  return {cashback:r2(cashback),eligibleSpend:r2(eligibleSpend)};
+}
+function orderSpendHkd(o){
+  const hkd=Number(o.hkdPrice)||0;
+  const rate=Number(o.rate)||Number(state.settings.rate)||1;
+  if(o.cardSpendCurrency==='HKD') return r2(Number(o.cardSpend)||hkd);
+  const cnySpend=Number(o.cardSpend)||0;
+  return r2(cnySpend>0 && rate>0 ? cnySpend/rate : hkd);
+}
+function manualCashbackHkd(o){
+  if(o.cashbackManual===null || o.cashbackManual===undefined || o.cashbackManual==='') return null;
+  const manual=Number(o.cashbackManual)||0;
+  if(o.cashbackCurrency==='HKD') return r2(manual);
+  const rate=Number(o.rate)||Number(state.settings.rate)||1;
+  return r2(rate>0 ? manual/rate : manual);
+}
+function computeOrderRewards(){
+  const cny={}, hkd={};
+  const eligible=state.orders.filter(o=>o.status!=='cancelled' && !o.demo);
+  const dateKey=o=>o.purchaseDate||o.orderDate||o.createdAt?.slice(0,10)||'';
+  state.settings.cards.forEach(card=>{
+    const usedByPeriod={};
+    eligible.filter(o=>o.cardId===card.id).sort((a,b)=>dateKey(a).localeCompare(dateKey(b))).forEach(o=>{
+      const period=card.resetCycle==='none'?'all':orderMonthKey(o);
+      const used=usedByPeriod[period] ||= {spend:0,cashback:0};
+      const spend=orderSpendHkd(o);
+      const manual=manualCashbackHkd(o);
+      const reward=manual==null ? calculateCardReward(card,spend,used).cashback : manual;
+      used.spend=r2(used.spend+spend);
+      used.cashback=r2(used.cashback+reward);
+      hkd[o.id]=r2(reward);
+      cny[o.id]=r2(reward*(Number(o.rate)||Number(state.settings.rate)||1));
+    });
+  });
+  eligible.forEach(o=>{
+    if(o.id in hkd) return;
+    const manual=manualCashbackHkd(o);
+    const reward=manual==null?0:manual;
+    hkd[o.id]=r2(reward);
+    cny[o.id]=o.cashbackCurrency==='HKD'
+      ? r2(reward*(Number(o.rate)||Number(state.settings.rate)||1))
+      : r2(Number(o.cashbackManual)||0);
+  });
+  return {cny,hkd};
+}
+function computeCashbacks(){
+  return computeOrderRewards().cny;
+}
+function orderProfit(o,cbMap){
+  const productCost=Number(o.costCny) || r2((Number(o.hkdPrice)||0)*(Number(o.rate)||state.settings.rate));
+  const cb=cbMap[o.id]||0;
+  return r2((Number(o.totalQuote)||0)-productCost-(Number(o.shippingCost)||0)-(Number(o.platformFee)||0)-(Number(o.otherCost)||0)+cb);
+}
+function renderStats(){
+  document.getElementById('statsMonth').value=ui.statsMonth;
+  document.getElementById('statsAll').checked=ui.statsAll;
+  const rewards=computeOrderRewards();
+  const cbMap=rewards.cny;
+  let list=state.orders.filter(o=>o.status!=='cancelled' && !o.demo);
+  if(!ui.statsAll) list=list.filter(o=>orderMonthKey(o).startsWith(ui.statsMonth));
+  const sum=k=>r2(list.reduce((s,o)=>s+(Number(o[k])||0),0));
+  const revenue=sum('totalQuote'), deposit=sum('deposit'), finalPaid=sum('finalPaid'), cost=sum('costCny'), ship=sum('shippingCost'), fee=sum('platformFee'), other=sum('otherCost');
+  const cashback=r2(list.reduce((s,o)=>s+(cbMap[o.id]||0),0));
+  const profit=r2(revenue-cost-ship-fee-other+cashback);
+  const doneProfit=r2(list.filter(o=>o.status==='done').reduce((s,o)=>s+orderProfit(o,cbMap),0));
+  const waiting=state.orders.filter(o=>['purchasing','waiting','arrived'].includes(o.status)).length;
+  const month=ui.statsMonth;
+  const cardUsage=state.settings.cards.map(card=>{
+    const allTime=card.resetCycle==='none';
+    const ms=state.orders.filter(o=>!o.demo && o.status!=='cancelled' && o.cardId===card.id && (allTime || orderMonthKey(o).startsWith(month)));
+    const spend=r2(ms.reduce((s,o)=>s+orderSpendHkd(o),0));
+    const cb=r2(ms.reduce((s,o)=>s+(rewards.hkd[o.id]||0),0));
+    let cap=Number(card.monthlyCap)||0, used=card.capType==='spend'?spend:cb, limitLabel='';
+    if(card.rewardType==='tiered'){
+      const firstTier=normalizeCardTiers(card).find(t=>t.limit!=null);
+      cap=firstTier?.limit||0; used=spend; limitLabel=`首档门槛 ${hkd(cap)}`;
+    }else if(card.capType==='spend'){
+      limitLabel=`消费上限 ${hkd(cap)}`;
+    }else if(card.capType==='cashback'){
+      limitLabel=`返现上限 ${hkd(cap)}`;
+    }else{
+      cap=0; limitLabel=allTime?'无上限 · 长期累计':'无上限';
+    }
+    const pct=cap?Math.min(100,used/cap*100):0;
+    return {card,spend,cb,cap,used,pct,limitLabel,periodLabel:allTime?'累计':'本月'};
+  });
+  document.getElementById('statsContent').innerHTML=`
+    <div class="stat-grid">
+      <div class="stat accent"><span>成交额</span><b>${money(revenue)}</b></div>
+      <div class="stat green"><span>已收款</span><b>${money(r2(deposit+finalPaid))}</b></div>
+      <div class="stat"><span>信用卡返现</span><b>${money(cashback)}</b></div>
+      <div class="stat ${profit>=0?'green':'red'}"><span>预计净利润</span><b>${money(profit)}</b></div>
+      <div class="stat"><span>采购成本</span><b>${money(cost)}</b></div>
+      <div class="stat"><span>运费成本</span><b>${money(ship)}</b></div>
+      <div class="stat"><span>平台手续费</span><b>${money(fee)}</b></div>
+      <div class="stat green"><span>已完成订单利润</span><b>${money(doneProfit)}</b></div>
+    </div>
+    <div class="card">
+      <h3>信用卡额度（${esc(month)}）</h3>
+      ${cardUsage.length?cardUsage.map(x=>`<div style="margin-bottom:13px">
+        <div class="list-top"><b>${esc(x.card.name)}</b><span class="muted">${x.periodLabel}返现 ${hkd(x.cb)} / 消费 ${hkd(x.spend)}</span></div>
+        ${x.cap?`<div class="bar"><i style="width:${x.pct}%"></i></div>`:''}
+        <div class="muted" style="margin-top:5px">${esc(x.limitLabel)}${x.cap?` · ${x.pct.toFixed(0)}%`:''} · ${esc(cardRuleText(x.card))}</div>
+      </div>`).join(''):'<p class="muted">暂无信用卡，可在设置中添加。</p>'}
+    </div>
+    <div class="card">
+      <h3>订单利润明细</h3>
+      ${list.length?list.sort((a,b)=>(b.orderDate||b.createdAt||'').localeCompare(a.orderDate||a.createdAt||'')).map(o=>`<div class="list-card" style="box-shadow:none;border:1px solid var(--line);margin:8px 0">
+        <div class="list-top"><div><div class="list-title">${esc(o.productName)} ${esc(o.variantLabel)}</div><div class="list-sub">${esc(o.customerName||'未填客户')} · ${STATUS_LABEL[o.status]}</div></div>
+        <b style="color:${orderProfit(o,cbMap)>=0?'var(--green)':'var(--red)'}">${money(orderProfit(o,cbMap))}</b></div>
+        <div class="muted" style="margin-top:6px">成交额 ${money(o.totalQuote)} · 成本 ${money(r2(Number(o.costCny)||o.hkdPrice*o.rate))} · 返现 ${money(cbMap[o.id]||0)}</div>
+      </div>`).join(''):'<div class="empty"><span class="icon">📊</span>当前范围暂无订单</div>'}
+    </div>
+    <p class="muted">利润口径：成交额 − 采购成本 − 实际运费 − 平台手续费 − 其他成本 + 返现。是否收齐全款不影响预计利润，“已收款”会单独提示。</p>`;
+}
+
+function renderProducts(){
+  const q=ui.productQ.trim().toLowerCase();
+  const cats=['全部',...new Set(state.products.map(p=>p.category||'其他'))];
+  document.getElementById('categoryChips').innerHTML=cats.map(c=>`<button class="chip ${ui.productCat===c?'active':''}" data-product-cat="${esc(c)}">${esc(c)}</button>`).join('');
+  let list=state.products;
+  if(ui.productCat!=='全部') list=list.filter(p=>(p.category||'其他')===ui.productCat);
+  if(q) list=list.filter(p=>[p.name,p.category,...(p.variants||[]).map(v=>v.label)].join(' ').toLowerCase().includes(q));
+  const el=document.getElementById('productList');
+  if(!list.length){ el.innerHTML=`<div class="card empty"><span class="icon">📱</span><b>暂无商品</b><p>添加常用型号、容量、颜色、尺寸和表带配置。</p></div>`; return; }
+  el.innerHTML=list.map(p=>`<div class="card list-card">
+    <div class="product-hero">
+      <div class="product-thumb">${p.imageData?`<img src="${p.imageData}" alt="">`:(CATEGORY_EMOJI[p.category]||'🎁')}</div>
+      <div style="min-width:0"><div class="list-title">${esc(p.name)}</div><div class="list-sub">${esc(p.category||'其他')} · ${p.variants?.length||0} 个配置 · 更新 ${esc(p.updatedAt||'')}</div></div>
+    </div>
+    <dl class="kv product-kv">
+      ${(p.variants||[]).slice(0,4).map(v=>`<dt>${esc(v.label)}</dt><dd><b>${hkd(v.hkd)}</b><span class="muted">${v.etaType==='preorder'?'预订/延迟发货':'现货/配送'}</span></dd>`).join('')}
+      ${p.variants?.length>4?`<dd class="muted" style="grid-column:1/-1;text-align:left">还有 ${p.variants.length-4} 个配置…</dd>`:''}
+    </dl>
+    <div class="actions">
+      <button class="btn small primary" data-action="quote-product" data-id="${p.id}">去报价</button>
+      <button class="btn small" data-action="product-edit" data-id="${p.id}">编辑</button>
+      <button class="btn small red" data-action="product-delete" data-id="${p.id}">删除</button>
+    </div>
+  </div>`).join('');
+}
+function variantRow(v={}){
+  return `<div class="variant-row" data-vid="${esc(v.id||'')}" data-part="${esc(v.partNumber||'')}" data-source="${esc(v.source||'manual')}">
+    <div class="variant-grid">
+      <input data-vf="label" placeholder="配置，如 256GB / 42mm / 运动表带" value="${esc(v.label||'')}">
+      <input data-vf="hkd" type="number" step="0.01" placeholder="HK$" value="${esc(v.hkd||'')}">
+    </div>
+    <div class="variant-grid2">
+      <select data-vf="etaType">
+        <option value="stock" ${v.etaType!=='preorder'?'selected':''}>现货/配送</option>
+        <option value="preorder" ${v.etaType==='preorder'?'selected':''}>预订/延迟发货</option>
+      </select>
+      <input data-vf="etaText" placeholder="到货说明" value="${esc(v.etaText||'')}">
+      <input data-vf="shipDate" type="date" value="${esc(v.shipDate||'')}">
+      <input data-vf="deliveryDate" type="date" value="${esc(v.deliveryDate||'')}">
+    </div>
+    <div class="del-row"><button type="button" class="btn small red" data-action="remove-variant">删除配置</button></div>
+  </div>`;
+}
+function productFormHtml(p){
+  return `
+  <div class="row">
+    <div class="field"><label>品类</label><select name="category">${['iPhone','iPad','Watch','TV','Mac','其他'].map(c=>`<option ${p.category===c?'selected':''}>${c}</option>`).join('')}</select></div>
+    <div class="field"><label>型号名称</label><input name="name" placeholder="如 iPhone 18 Pro" value="${esc(p.name||'')}"></div>
+  </div>
+  <div class="field"><label>Apple 香港页面链接</label><input name="appleUrl" placeholder="https://www.apple.com/hk/..." value="${esc(p.appleUrl||'')}"></div>
+  <div class="field">
+    <label>型号图片（可选，保存在本机）</label>
+    <div style="display:flex;gap:10px;align-items:center">
+      <img class="thumb-preview" id="imgPreview" src="${esc(ui.modalImageData)}" ${ui.modalImageData?'':'hidden'}>
+      <input type="file" id="productImage" accept="image/*">
+    </div>
+  </div>
+  <div class="field">
+    <label>从 Apple 页面复制文字识别（可选）</label>
+    <textarea id="applePaste" placeholder="在 Apple 页面全选复制后粘贴到这里，可识别起始价和部分发货说明。"></textarea>
+    <div class="actions">
+      <button type="button" class="btn small" data-action="parse-apple">识别粘贴内容</button>
+      <button type="button" class="btn small" data-action="fetch-apple">尝试直接读取链接</button>
+      ${p.appleUrl?`<a class="btn small" href="${esc(p.appleUrl)}" target="_blank" rel="noreferrer">打开官网</a>`:''}
+    </div>
+  </div>
+  <h3>配置与价格</h3>
+  <div id="variantList">${(p.variants?.length?p.variants:[{}]).map(variantRow).join('')}</div>
+  <button type="button" class="btn" data-action="add-variant">添加配置</button>`;
+}
+function openProductModal(id){
+  ui.modalType='product'; ui.editingId=id||'';
+  const p=id?productById(id):{category:'iPhone',name:'',appleUrl:'',variants:[]};
+  ui.modalImageData=p.imageData||'';
+  document.getElementById('modalTitle').textContent=id?'编辑商品':'添加商品';
+  document.getElementById('modalBody').innerHTML=productFormHtml(p);
+  document.getElementById('modalSubmit').textContent='保存商品';
+  showModal();
+  document.getElementById('productImage').addEventListener('change',handleProductImage);
+}
+function handleProductImage(e){
+  const file=e.target.files?.[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const max=520, scale=Math.min(1,max/Math.max(img.width,img.height));
+      const canvas=document.createElement('canvas'); canvas.width=Math.round(img.width*scale); canvas.height=Math.round(img.height*scale);
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      ui.modalImageData=canvas.toDataURL('image/jpeg',.72);
+      const prev=document.getElementById('imgPreview'); prev.src=ui.modalImageData; prev.hidden=false;
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function decodePasteText(s){
+  return String(s || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\\u003c[^>]*?\\u003e/gi, ' ')
+    .replace(/&nbsp;|&#160;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function pad2(n){ return String(n).padStart(2,'0'); }
+function makeAppleDate(y,m,d){
+  y=Number(y); m=Number(m); d=Number(d);
+  if(y<100) y+=2000;
+  if(!y || m<1 || m>12 || d<1 || d>31) return null;
+  const dt=new Date(Date.UTC(y,m-1,d));
+  if(dt.getUTCFullYear()!==y || dt.getUTCMonth()!==m-1 || dt.getUTCDate()!==d) return null;
+  return {iso:`${y}-${pad2(m)}-${pad2(d)}`, display:`${y}/${pad2(m)}/${pad2(d)}`};
+}
+function inferAppleYear(m,d){
+  const now=new Date();
+  let y=now.getFullYear();
+  const candidate=Date.UTC(y,m-1,d);
+  const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  if(candidate < today - 86400000) y++;
+  return y;
+}
+function extractAppleDates(text){
+  const out=[];
+  const push=(y,m,d)=>{
+    const dt=makeAppleDate(y,m,d);
+    if(dt && !out.some(x=>x.iso===dt.iso)) out.push(dt);
+  };
+  let m;
+  const numeric=/(\d{1,2})[/.](\d{1,2})[/.](\d{2,4})/g;
+  while((m=numeric.exec(text))) push(m[3],m[2],m[1]);
+
+  const cnFull=/(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/g;
+  while((m=cnFull.exec(text))) push(m[1],m[2],m[3]);
+
+  const cnRange=/(\d{1,2})\s*月\s*(\d{1,2})\s*日\s*[-–—至~]\s*(?:(\d{1,2})\s*月)?\s*(\d{1,2})\s*日/g;
+  while((m=cnRange.exec(text))){
+    const y=inferAppleYear(Number(m[1]),Number(m[2]));
+    push(y,m[1],m[2]);
+    push(y,m[3]||m[1],m[4]);
+  }
+  const cnOne=/(\d{1,2})\s*月\s*(\d{1,2})\s*日/g;
+  while((m=cnOne.exec(text))) push(inferAppleYear(Number(m[1]),Number(m[2])),m[1],m[2]);
+
+  const months={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+  const en=/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s*(\d{4})?/gi;
+  while((m=en.exec(text))){
+    const mo=months[m[1].slice(0,3).toLowerCase()];
+    push(m[3]||inferAppleYear(mo,Number(m[2])),mo,m[2]);
+  }
+  return out.sort((a,b)=>a.iso.localeCompare(b.iso));
+}
+function formatAppleDateRange(dates){
+  if(!dates.length) return '';
+  if(dates.length===1) return dates[0].display;
+  return `${dates[0].display} 至 ${dates[dates.length-1].display}`;
+}
+function appleContext(text, patterns, before=90, after=240){
+  for(const re of patterns){
+    const m=text.match(re);
+    if(m && m.index>=0) return text.slice(Math.max(0,m.index-before),m.index+after);
+  }
+  return '';
+}
+function appleStoreName(text){
+  const m=text.match(/at\s+(Apple\s+[A-Za-z0-9 .'\-]+?)(?=\s+(?:Pickup|Delivery|Order|Add|View|Check)|[.,;，。；"”]|$)/i)
+    || text.match(/(Apple\s*[\u4e00-\u9fa5A-Za-z0-9 .'\-]{2,24}?)(?=取货|取車|到店|，|。|；|$)/);
+  let raw=(m?.[1]||'').replace(/\s+/g,' ').trim();
+  if(!raw) return '';
+  const map=[
+    [/causeway\s*bay|铜锣湾|銅鑼灣/i,'Apple 铜锣湾'],
+    [/ifc\s*mall|国际金融中心|國際金融中心/i,'Apple IFC Mall'],
+    [/canton\s*road|广东道|廣東道/i,'Apple 广东道'],
+    [/apm/i,'Apple apm'],
+    [/festival\s*walk|又一城/i,'Apple 又一城'],
+    [/new\s*town\s*plaza|新城市广场|新城市廣場/i,'Apple 新城市广场']
+  ];
+  for(const [re,name] of map) if(re.test(raw)) return name;
+  return raw.startsWith('Apple') ? raw : `Apple ${raw}`;
+}
+function parseFulfillmentText(raw){
+  const text=decodePasteText(raw);
+  if(!text) return null;
+  let deliverySeg=appleContext(text,[
+    /order today[^。\n]{0,180}/i,
+    /delivers?[:：]?[^。\n]{0,180}/i,
+    /delivery options?[^。\n]{0,180}/i,
+    /standard shipping[^。\n]{0,180}/i,
+    /预计[^。\n]{0,120}(?:送达|送達|送货|送貨|配送|发货|發貨)/,
+    /(?:送达|送達|送货|送貨|配送)[^。\n]{0,120}/
+  ],30,220);
+  deliverySeg=deliverySeg.split(/pickup|pick up|取货|取貨|取車|到店/i)[0];
+  let pickupSeg=appleContext(text,[
+    /order now[^。\n]{0,180}pick up in store[^。\n]{0,180}/i,
+    /pickup quote[^。\n]{0,220}/i,
+    /pick\s*up in store[^。\n]{0,220}/i,
+    /pickup[^。\n]{0,180}/i,
+    /available\s+(?:today|on|sat|sun|mon|tue|wed|thu|fri|\d)[^。\n]{0,140}/i,
+    /(?:到店)?取货[^。\n]{0,140}/,
+    /取貨[^。\n]{0,140}/,
+    /門市取貨[^。\n]{0,140}/
+  ],8,220);
+  pickupSeg=pickupSeg.split(/delivery|delivers?|送达|送達|送货|送貨|配送/i)[0];
+  const deliveryDates=extractAppleDates(deliverySeg);
+  const pickupDates=extractAppleDates(pickupSeg);
+  const store=appleStoreName(pickupSeg || text);
+  const lines=[];
+  if(deliveryDates.length){
+    lines.push(`Apple 预计 ${formatAppleDateRange(deliveryDates)} 送达`);
+  }
+  if(pickupDates.length){
+    lines.push(`预计 ${formatAppleDateRange(pickupDates)} 到店取货${store?`（${store}）`:''}`);
+  }else if(/currently unavailable|unavailable for pickup|pickup is currently unavailable|暂不支持[^。\n]{0,30}取|目前无法取货|目前無法取貨/i.test(pickupSeg)){
+    lines.push('该门店暂不支持即日取货，到货时间以 Apple 下单页为准');
+  }
+  if(!lines.length) return null;
+  return {
+    text:`${lines.join('；')}（具体以 Apple 结算页及通知为准）。`,
+    delivery:formatAppleDateRange(deliveryDates),
+    pickup:formatAppleDateRange(pickupDates),
+    store
+  };
+}
+function parseAppleText(text){
+  const prices=[...text.matchAll(/HK\$\s*([\d,]+(?:\.\d+)?)/g)].map(m=>Number(m[1].replace(/,/g,''))).filter(n=>n>0);
+  const fulfillment=parseFulfillmentText(text);
+  const dateMatch=text.match(/\d{1,2}\s*月\s*\d{1,2}\s*日(?:\s*[–-]\s*\d{1,2}\s*月\s*\d{1,2}\s*日)?/);
+  const shipMatch=text.match(/(?:Free shipping|Ships[^。\n]{0,100}|Delivers[^。\n]{0,100}|免费送货[^。\n]{0,80}|预计[^。\n]{0,80}|送达[^。\n]{0,80})/i);
+  const fallbackEta=[shipMatch?.[0],dateMatch?.[0]].filter(Boolean).join('；');
+  return {price:prices.length?Math.min(...prices):0, eta:fulfillment?.text || fallbackEta};
+}
+function saveProduct(form){
+  const fd=new FormData(form);
+  const id=ui.editingId||uid();
+  const variants=[...document.querySelectorAll('#variantList .variant-row')].map(row=>({
+    id:row.dataset.vid||uid(),
+    partNumber:row.dataset.part||'',
+    source:row.dataset.source||'manual',
+    label:row.querySelector('[data-vf="label"]').value.trim(),
+    hkd:r2(row.querySelector('[data-vf="hkd"]').value),
+    etaType:row.querySelector('[data-vf="etaType"]').value,
+    etaText:row.querySelector('[data-vf="etaText"]').value.trim(),
+    shipDate:row.querySelector('[data-vf="shipDate"]').value,
+    deliveryDate:row.querySelector('[data-vf="deliveryDate"]').value
+  })).filter(v=>v.label);
+  if(!fd.get('name') || !variants.length){ toast('请填写型号名称和至少一个配置'); return; }
+  const old=ui.editingId?productById(id):{};
+  const data={...old,id,category:fd.get('category'),name:fd.get('name').trim(),appleUrl:fd.get('appleUrl').trim(),imageData:ui.modalImageData,variants,updatedAt:localDate()};
+  if(ui.editingId) Object.assign(state.products.find(p=>p.id===id),data);
+  else state.products.push(data);
+  save(); closeModal(); renderProducts(); renderQuote(); toast('商品已保存');
+}
+
+function appleFamilyKey(url) {
+  try {
+    return new URL(url).pathname.replace(/^\/(?:hk|hk-zh)\//, '').replace(/\/$/, '');
+  } catch { return ''; }
+}
+function importAppleCatalog(options={}) {
+  const silent=options.silent===true;
+  if (!Array.isArray(APPLE_CATALOG) || !APPLE_CATALOG.length) {
+    if(!silent) toast('内置固定价目录为空');
+    return false;
+  }
+
+  const catalogByFamily = new Map();
+  APPLE_CATALOG.forEach(cp => {
+    const key=appleFamilyKey(cp.appleUrl);
+    if(key) catalogByFamily.set(key,cp);
+  });
+
+  function matchesCatalog(cp,p){
+    if(!p) return false;
+    if(p.appleUrl && cp.appleUrl && appleFamilyKey(p.appleUrl)===appleFamilyKey(cp.appleUrl)) return true;
+    if(p.name===cp.name) return true;
+    return Array.isArray(cp.legacyNames) && cp.legacyNames.includes(p.name);
+  }
+  function isAppleManagedProduct(p){
+    if(!p) return false;
+    if(p.source==='Apple HK' || p.source==='fixed-hk') return true;
+    if(Array.isArray(p.variants) && p.variants.some(v=>v.source==='apple-hk' || v.source==='fixed-hk')) return true;
+    try {
+      const u=new URL(p.appleUrl);
+      return /(^|\.)apple\.com$/i.test(u.hostname) && u.pathname.includes('/shop/');
+    } catch(e) { return false; }
+  }
+
+  let addedProducts=0, replacedProducts=0, removedProducts=0, keptManual=0;
+  const matchedCatalogIds=new Set();
+  const nextProducts=[];
+
+  state.products.forEach(old => {
+    const manualVariants=Array.isArray(old.variants) ? old.variants.filter(v=>v.source==='manual') : [];
+    const managed=isAppleManagedProduct(old);
+    const cp=managed ? APPLE_CATALOG.find(item=>matchesCatalog(item,old)) : null;
+
+    if(cp){
+      matchedCatalogIds.add(cp.id);
+      replacedProducts++;
+      const officialVariants=cp.variants.map(nv=>({
+        ...nv,
+        id:uid(),
+        source:'fixed-hk',
+        etaType:nv.etaType || 'stock',
+        shipDate:'',
+        deliveryDate:''
+      }));
+      keptManual += manualVariants.length;
+      nextProducts.push({
+        ...old,
+        ...cp,
+        id:old.id,
+        imageData:old.imageData || cp.imageData || '',
+        variants:[...officialVariants,...manualVariants]
+      });
+      return;
+    }
+
+    if(managed){
+      removedProducts++;
+      if(manualVariants.length){
+        keptManual += manualVariants.length;
+        nextProducts.push({...old, variants:manualVariants});
+      }
+      return;
+    }
+
+    nextProducts.push(old);
+  });
+
+  APPLE_CATALOG.forEach(cp=>{
+    if(matchedCatalogIds.has(cp.id)) return;
+    addedProducts++;
+    nextProducts.push({
+      ...cp,
+      id:uid(),
+      variants:cp.variants.map(v=>({...v,id:uid(),source:'fixed-hk'}))
+    });
+  });
+
+  state.products=nextProducts;
+  state.settings.catalogVersion=CATALOG_VERSION;
+  save();
+  if(typeof renderProducts==='function') renderProducts();
+  if(typeof renderQuote==='function') renderQuote();
+  if(!silent){
+    toast('已更新为指定固定价目录；保留 '+keptManual+' 个手动配置，移除 '+removedProducts+' 个旧系列');
+  }
+  return {addedProducts,replacedProducts,removedProducts,keptManual};
+}
+
+function renderSettings(){
+  document.getElementById('setRate').value=rate3(state.settings.rate);
+  document.getElementById('setRateAt').value=state.settings.rateUpdatedAt||'手动';
+  document.getElementById('setShippingText').value=state.settings.shippingText;
+  document.getElementById('setUnboxText').value=state.settings.unboxText;
+  document.getElementById('setActivateText').value=state.settings.activateText;
+  renderCards();
+}
+function cardRow(c={}){
+  const isTiered=c.rewardType==='tiered';
+  const tiers=normalizeCardTiers(c);
+  const firstTier=tiers[0]||{};
+  const afterTier=tiers.find(t=>t.limit==null)||{};
+  const pct=x=>x==null||x===''?'':(Number(x)*100).toFixed(2);
+  return `<div class="card-editor" data-card-row data-cid="${esc(c.id||'')}">
+    <div class="form-grid g2">
+      <div class="field"><label>卡片名称</label><input data-cf="name" placeholder="例如：示例返现卡" value="${esc(c.name||'')}"></div>
+      <div class="field"><label>重置周期</label>
+        <select data-cf="resetCycle">
+          <option value="monthly" ${c.resetCycle!=='none'?'selected':''}>每月自然月重置</option>
+          <option value="none" ${c.resetCycle==='none'?'selected':''}>不重置 / 长期有效</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-grid g2">
+      <div class="field"><label>返现方式</label>
+        <select data-cf="rewardType">
+          <option value="flat" ${!isTiered?'selected':''}>单一比例</option>
+          <option value="tiered" ${isTiered?'selected':''}>分段比例</option>
+        </select>
+      </div>
+      <div class="field"><label>结算币种</label><input value="HKD 港币" readonly></div>
+    </div>
+    <div class="form-grid g3" data-flat-fields ${isTiered?'hidden':''}>
+      <div class="field"><label>返现 %</label><input data-cf="rate" type="number" step="0.01" value="${pct(c.rate)||'2'}"></div>
+      <div class="field"><label>上限类型</label>
+        <select data-cf="capType">
+          <option value="none" ${!['spend','cashback'].includes(c.capType)?'selected':''}>无上限</option>
+          <option value="spend" ${c.capType==='spend'?'selected':''}>消费额上限</option>
+          <option value="cashback" ${c.capType==='cashback'?'selected':''}>返现金额上限</option>
+        </select>
+      </div>
+      <div class="field"><label>上限 HK$</label><input data-cf="monthlyCap" type="number" step="0.01" value="${esc(c.monthlyCap||0)}"></div>
+    </div>
+    <div class="form-grid g3" data-tier-fields ${isTiered?'':'hidden'}>
+      <div class="field"><label>第一档门槛 HK$</label><input data-cf="tierLimit" type="number" step="0.01" value="${esc(firstTier.limit??10000)}"></div>
+      <div class="field"><label>门槛内返现 %</label><input data-cf="tierRate" type="number" step="0.01" value="${pct(firstTier.rate)||'4'}"></div>
+      <div class="field"><label>超出部分返现 %</label><input data-cf="tierAfterRate" type="number" step="0.01" value="${pct(afterTier.rate)||'0.4'}"></div>
+    </div>
+    <div class="actions"><button type="button" class="btn small red" data-action="remove-card-row">删除卡片</button></div>
+    <div class="muted">${esc(cardRuleText(c)||'按港币消费额计算；每月额度按自然月自动重新计算。')}</div>
+  </div>`;
+}
+function renderCards(){ document.getElementById('cardList').innerHTML=state.settings.cards.map(cardRow).join(''); }
+function saveSettings(){
+  state.settings.rate=Number(document.getElementById('setRate').value)||0;
+  ui.quote.rate=state.settings.rate;
+  state.settings.shippingText=document.getElementById('setShippingText').value.trim();
+  state.settings.unboxText=document.getElementById('setUnboxText').value.trim();
+  state.settings.activateText=document.getElementById('setActivateText').value.trim();
+  state.settings.cards=[...document.querySelectorAll('#cardList [data-card-row]')].map(row=>{
+    const old=state.settings.cards.find(c=>c.id===row.dataset.cid)||{};
+    const val=k=>row.querySelector(`[data-cf="${k}"]`)?.value;
+    const rewardType=val('rewardType')||'flat';
+    const firstRate=(Number(val(rewardType==='tiered'?'tierRate':'rate'))||0)/100;
+    const tierLimit=r2(val('tierLimit'));
+    const afterRate=(Number(val('tierAfterRate'))||0)/100;
+    const card={
+      ...old,
+      id:row.dataset.cid || uid(),
+      name:(val('name')||'').trim()||'信用卡',
+      currency:'HKD',
+      resetCycle:val('resetCycle')||'monthly',
+      rewardType,
+      rate:firstRate,
+      capType:rewardType==='tiered'?'none':(val('capType')||'none'),
+      monthlyCap:rewardType==='tiered'?0:r2(val('monthlyCap')),
+      tiers:rewardType==='tiered'
+        ? [{limit:tierLimit,rate:firstRate},{limit:null,rate:afterRate}]
+        : []
+    };
+    return card;
+  });
+  state.settings.cardPresetVersion=CARD_PRESET_VERSION;
+  save(); document.getElementById('topRate').textContent=rate3(state.settings.rate); markQuoteDirty(); renderQuote(); renderStats(); renderSettings(); toast('设置已保存');
+}
+async function updateRate(){
+  try{
+    const res=await fetch('https://open.er-api.com/v6/latest/HKD');
+    if(!res.ok) throw new Error('rate failed');
+    const data=await res.json();
+    if(!data.rates?.CNY) throw new Error('no cny');
+    state.settings.rate=Number(data.rates.CNY); state.settings.rateUpdatedAt=localDate(); ui.quote.rate=state.settings.rate; markQuoteDirty(); save(); document.getElementById('topRate').textContent=rate3(state.settings.rate); renderSettings(); renderQuote(); toast(ui.quote.generatedText?'汇率已更新，请刷新报价文案':'汇率已更新');
+  }catch(e){ toast('联网更新失败，请手动输入汇率'); }
+}
+
+function exportData(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`港代助手备份-${localDate()}.json`; a.click(); URL.revokeObjectURL(a.href);
+}
+function importData(file){
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const p=JSON.parse(reader.result);
+      if(!p.settings || !Array.isArray(p.products) || !Array.isArray(p.orders)) throw new Error('bad');
+      if(confirm('导入将覆盖当前浏览器中的数据，确定继续？')){ state=p; save(); location.reload(); }
+    }catch(e){ toast('备份文件格式不正确'); }
+  };
+  reader.readAsText(file);
+}
+function exportCsv(){
+  const headers=['日期','状态','客户','微信','闲鱼订单号','手机尾号','型号','配置','港币价','汇率','对客总价','已收款','采购成本','运费成本','手续费','返现','快递单号','地址','备注'];
+  const cb=computeCashbacks();
+  const rows=state.orders.map(o=>[o.orderDate,STATUS_LABEL[o.status]||o.status,o.customerName,o.wechat,o.xianyuNo,o.phoneTail,o.productName,o.variantLabel,o.hkdPrice,rate3(o.rate),o.totalQuote,r2(o.deposit)+r2(o.finalPaid),o.costCny,o.shippingCost,o.platformFee,cb[o.id]||0,o.trackingNo,o.address,(o.etaNote||'')+' '+(o.notes||'')]);
+  const csv='\ufeff'+[headers,...rows].map(r=>r.map(x=>`"${String(x??'').replaceAll('"','""')}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`订单明细-${localDate()}.csv`; a.click(); URL.revokeObjectURL(a.href);
+}
+
+function showModal(){ document.getElementById('modalMask').hidden=false; document.body.style.overflow='hidden'; }
+function closeModal(){ document.getElementById('modalMask').hidden=true; document.body.style.overflow=''; ui.modalType=''; ui.editingId=''; ui.modalImageData=''; }
+
+function go(view){
+  ui.view=view;
+  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===`view-${view}`));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  const titles={quote:['快速报价','选型号、看价格、复制话术'],orders:['订单履约','按型号和客户快速找到订单'],stats:['收益统计','利润与信用卡返现'],products:['商品价格','维护型号、价格和到货时间'],settings:['设置与备份','汇率、话术、返现和数据']};
+  document.getElementById('pageTitle').textContent=titles[view][0];
+  document.getElementById('pageSub').textContent=titles[view][1];
+  if(view==='quote') renderQuote();
+  if(view==='orders') renderOrders();
+  if(view==='stats') renderStats();
+  if(view==='products') renderProducts();
+  if(view==='settings') renderSettings();
+}
+
+document.addEventListener('click',e=>{
+  const nav=e.target.closest('[data-view]');
+  if(nav){ go(nav.dataset.view); return; }
+  const statusChip=e.target.closest('[data-order-status]');
+  if(statusChip){ ui.orderStatus=statusChip.dataset.orderStatus; renderOrders(); return; }
+  const catChip=e.target.closest('[data-product-cat]');
+  if(catChip){ ui.productCat=catChip.dataset.productCat; renderProducts(); return; }
+  const actEl=e.target.closest('[data-action]');
+  if(!actEl) return;
+  const action=actEl.dataset.action, id=actEl.dataset.id;
+  if(action==='generate-quote') generateQuoteText();
+  if(action==='copy-quote'){
+    let text=document.getElementById('quoteText')?.value || '';
+    if(!text.trim()){ generateQuoteText(); text=document.getElementById('quoteText')?.value || quoteText(); }
+    copyText(text);
+  }
+  if(action==='quote-eta-paste') pasteQuoteEta();
+  if(action==='quote-eta-close'){ ui.quote.etaPasteOpen=false; renderQuote(); }
+  if(action==='quote-eta-clear'){ ui.quote.eta=null; markQuoteDirty(); renderQuote(); }
+  if(action==='quote-eta-parse'){
+    const text=document.getElementById('etaPasteText')?.value || ui.quote.etaDraft || '';
+    if(!text.trim()) return toast('请先粘贴 Apple 页面文字');
+    if(applyQuoteEtaText(text)) toast('已识别 Apple 到货时间');
+    else toast('未识别到配送/取货日期，请复制包含日期的原文');
+  }
+  if(action==='quote-to-order'){ ui.prefillOrder=orderPrefillFromQuote(); openOrderModal(''); }
+  if(action==='seed-demo-orders') seedDemoOrders();
+  if(action==='clear-demo-orders') clearDemoOrders();
+  if(action==='order-new'){ ui.prefillOrder=null; openOrderModal(''); }
+  if(action==='order-edit') openOrderModal(id);
+  if(action==='order-advance'){ const o=state.orders.find(x=>x.id===id); if(o){ o.status=actEl.dataset.next; o.updatedAt=new Date().toISOString(); if(o.status==='arrived'&&!o.arrivedDate)o.arrivedDate=localDate(); if(o.status==='shipped'&&!o.shipDate)o.shipDate=localDate(); save(); renderOrders(); renderStats(); toast('状态已更新'); }}
+  if(action==='order-delete'){ if(confirm('确定删除这个订单？此操作不可恢复。')){ state.orders=state.orders.filter(o=>o.id!==id); save(); renderOrders(); renderStats(); }}
+  if(action==='import-apple-catalog') importAppleCatalog();
+  if(action==='product-new') openProductModal('');
+  if(action==='product-edit') openProductModal(id);
+  if(action==='quote-product'){ const p=productById(id); if(p){ ui.quote.productId=id; ui.quote.variantId=p.variants?.[0]?.id||''; ui.quote.attrs={}; ui.quote.eta=null; ui.quote.cardSpend=''; go('quote'); }}
+  if(action==='product-delete'){ if(confirm('确定删除这个商品及其配置？')){ state.products=state.products.filter(p=>p.id!==id); save(); renderProducts(); renderQuote(); }}
+  if(action==='add-variant') document.getElementById('variantList').insertAdjacentHTML('beforeend',variantRow());
+  if(action==='remove-variant'){ const rows=document.querySelectorAll('#variantList .variant-row'); if(rows.length<=1){ toast('至少保留一个配置行'); return;} actEl.closest('.variant-row').remove(); }
+  if(action==='add-card-row'){ state.settings.cards.push({id:uid(),name:'',currency:'HKD',rewardType:'flat',resetCycle:'monthly',rate:0.02,capType:'cashback',monthlyCap:0,tiers:[]}); renderCards(); }
+  if(action==='remove-card-row'){ actEl.closest('[data-card-row]')?.remove(); }
+  if(action==='save-settings') saveSettings();
+  if(action==='update-rate') updateRate();
+  if(action==='export-data') exportData();
+  if(action==='export-csv') exportCsv();
+  if(action==='import-data-click') document.getElementById('importFile').click();
+  if(action==='reset-data'){ if(confirm('将清空全部商品、订单和设置，且无法恢复。建议先导出备份。确定清空？')){ localStorage.removeItem(STORE_KEY); state=seedState(); save(); location.reload(); }}
+  if(action==='close-modal') closeModal();
+  if(action==='parse-apple'){
+    const text=document.getElementById('applePaste').value;
+    if(!text.trim()) return toast('请先粘贴 Apple 页面文字');
+    const r=parseAppleText(text); const first=document.querySelector('#variantList .variant-row');
+    if(first){ if(r.price) first.querySelector('[data-vf="hkd"]').value=r.price; if(r.eta) first.querySelector('[data-vf="etaText"]').value=r.eta; }
+    toast(r.price||r.eta?'已识别部分信息，请核对配置':'未识别到价格或日期，请手动填写');
+  }
+  if(action==='fetch-apple'){
+    const url=document.querySelector('#modalBody [name="appleUrl"]')?.value;
+    if(!url) return toast('请先填写 Apple 链接');
+    toast('正在尝试读取…');
+    fetch(url,{mode:'cors'}).then(r=>r.text()).then(html=>{
+      const r=parseAppleText(html.replace(/<[^>]+>/g,' '));
+      const first=document.querySelector('#variantList .variant-row');
+      if(first && r.price){ first.querySelector('[data-vf="hkd"]').value=r.price; if(r.eta) first.querySelector('[data-vf="etaText"]').value=r.eta; toast('读取成功，请核对具体配置价格'); }
+      else toast('未能解析，请复制页面文字识别');
+    }).catch(()=>toast('浏览器限制直接读取，请打开官网复制文字'));
+  }
+});
+
+document.addEventListener('input',e=>{
+  if(e.target.id==='quoteText'){
+    ui.quote.generatedText=e.target.value;
+    ui.quote.manuallyEdited=true;
+    ui.quote.dirty=false;
+    const hint=document.getElementById('quoteDirtyHint');
+    if(hint) hint.hidden=true;
+    return;
+  }
+  if(e.target.id==='orderSearch'){ ui.orderQ=e.target.value; renderOrders(); }
+  if(e.target.id==='productSearch'){ ui.productQ=e.target.value; renderProducts(); }
+  const qi=e.target.closest('[data-q-input]');
+  if(qi){
+    const k=qi.dataset.qInput;
+    ui.quote[k]=qi.type==='number'?(qi.value===''?'':Number(qi.value)):qi.value;
+    if(k==='rate'){ state.settings.rate=Number(qi.value)||0; document.getElementById('topRate').textContent=rate3(state.settings.rate); save(); }
+    if(k==='cardId'){ state.settings.quoteCardId=ui.quote.cardId; save(); renderQuoteResult(); return; }
+    if(k==='cardSpend'){ renderQuoteResult(); return; }
+    markQuoteDirty();
+    if(k==='feeMode'||k==='shippingMode') renderQuote(); else renderQuoteResult();
+  }
+});
+document.addEventListener('change',e=>{
+  const cardType=e.target.closest('[data-cf="rewardType"]');
+  if(cardType){
+    const row=cardType.closest('[data-card-row]');
+    const tiered=cardType.value==='tiered';
+    row.querySelector('[data-flat-fields]').hidden=tiered;
+    row.querySelector('[data-tier-fields]').hidden=!tiered;
+    return;
+  }
+  const attrSel=e.target.closest('[data-q-attr]');
+  if(attrSel){
+    ui.quote.attrs ||= {};
+    ui.quote.attrs[attrSel.dataset.qAttr]=attrSel.value;
+    ui.quote.eta=null;
+    ui.quote.cardSpend='';
+    markQuoteDirty();
+    renderQuote();
+    return;
+  }
+  const qSel=e.target.closest('[data-q]');
+  if(qSel){
+    const key=qSel.dataset.q;
+    markQuoteDirty();
+    if(key==='category'){
+      const p=state.products.find(x=>(x.category||'其他')===qSel.value);
+      ui.quote.productId=p?.id||''; ui.quote.variantId=p?.variants?.[0]?.id||''; ui.quote.attrs={}; ui.quote.eta=null; ui.quote.cardSpend=''; ui.quote.generatedText=''; ui.quote.dirty=false; ui.quote.manuallyEdited=false;
+    }else if(key==='product'){ ui.quote.productId=qSel.value; const p=productById(qSel.value); ui.quote.variantId=p?.variants?.[0]?.id||''; ui.quote.attrs={}; ui.quote.eta=null; ui.quote.cardSpend=''; ui.quote.generatedText=''; ui.quote.dirty=false; ui.quote.manuallyEdited=false; }
+    else if(key==='variant'){ ui.quote.variantId=qSel.value; ui.quote.cardSpend=''; }
+    renderQuote();
+  }
+  const check=e.target.closest('[data-q-check]');
+  if(check){ ui.quote[check.dataset.qCheck]=check.checked; markQuoteDirty(); renderQuoteResult(); }
+  if(e.target.id==='statsMonth'){ ui.statsMonth=e.target.value; renderStats(); }
+  if(e.target.id==='statsAll'){ ui.statsAll=e.target.checked; renderStats(); }
+  if(e.target.id==='importFile' && e.target.files[0]) importData(e.target.files[0]);
+});
+document.getElementById('modalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(ui.modalType==='order') saveOrder(e.target);
+  if(ui.modalType==='product') saveProduct(e.target);
+});
+document.getElementById('modalMask').addEventListener('click',e=>{ if(e.target.id==='modalMask') closeModal(); });
+
+if(state.settings.catalogVersion!==CATALOG_VERSION){
+  try { importAppleCatalog({silent:true}); } catch(e){ console.error('catalog migration failed',e); }
+}
+document.getElementById('topRate').textContent=rate3(state.settings.rate);
+save();
+go('quote');
+</script>
+</body>
+</html>
